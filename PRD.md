@@ -1,0 +1,76 @@
+# PRD: My Sri Lanka Cafe Diary
+
+PRD means Product Requirements Document. It says what we are building and why.
+
+## Problem
+I forget which cafes I like, and I can't quickly pick one for my mood and budget.
+
+## Users
+Version 1: me and visitors. Visitors can look and add reviews. They cannot change the cafe list.
+
+## Version 1 features (done when...)
+1. Cafe cards: every cafe in the database shows with name, area, price and my note.
+2. Swipe: right saves to favourites, left skips. Buttons do the same.
+3. Mood filter: study, chill, date, friends.
+4. Budget filter: shows only cafes at or under my LKR amount.
+5. Study score: one point each for WiFi, plugs, quiet, AC. Unknown counts as 0 and shows as "unknown".
+6. Rainy day: shows indoor cafes only.
+7. Surprise me: picks one cafe from the filtered list.
+8. Map: one pin per cafe, with OpenStreetMap credit.
+9. Cafe passport: I can stamp a visit and write a note.
+
+10. Reviews: anyone can add a review (nickname, 1 to 5 stars, short comment up to 500 characters) without login. It shows only after I approve it.
+    - Cloudflare Turnstile (a bot check) on the form, verified by the backend.
+    - No emails or phone numbers are asked for.
+    - I approve or delete reviews in the Cloudflare D1 dashboard.
+
+Favourites, stamps and visit notes are saved in the browser (localStorage).
+
+## Not in version 1
+Login, user accounts, adding cafes from the website, AI search.
+
+## Later
+Login, saving stamps in the database, AI search ("quiet cafe to finish my assignment").
+
+## Tech stack
+- Frontend: React + Vite, Leaflet
+- Backend: Python + FastAPI on Cloudflare Python Workers
+- Database: Cloudflare D1 (SQLite)
+- Hosting: Cloudflare (free plan)
+
+## API
+- GET /api/cafes  (optional: mood, maxPrice, indoor)
+- GET /api/cafes/{id}/reviews  (approved only)
+- POST /api/cafes/{id}/reviews  (saved as not approved)
+
+## Table: cafes
+id, name, area, lat, lng, price_lkr, moods, wifi, plugs, quiet, ac, indoor, my_note
+(wifi, plugs, quiet, ac, indoor: 1 = yes, 0 = no, empty = unknown)
+
+## Table: reviews
+id, cafe_id, nickname, stars, comment, approved (0 by default), created_at
+
+## Quality (industry practice, kept small)
+- Git flow: one branch per step, then a pull request into main. Never commit straight to main after step 1.
+- Tests: pytest (backend rules), Vitest (frontend logic), Playwright (main user journeys: see cafes, filter, send a review).
+- CI (GitHub Actions, every pull request): lint, tests, build. Merge only when green.
+- CD (every merge to main): apply D1 migrations, deploy to Cloudflare, check GET /api/health.
+- Database changes only through migration files.
+- Separate local/test data from the live database. Tests never touch live data.
+- Secrets live in GitHub Actions secrets and Cloudflare secrets, never in Git.
+- Security: validate input, parameterised SQL, bot check, Dependabot updates.
+- Monitoring: turn on Cloudflare Workers logs. Know how to roll back a deploy.
+- README: what it is, how to run, how to test, how to deploy.
+
+## Build order
+1. Project folders and a tiny FastAPI app with /api/health, put online (check the free plan CPU limit)
+2. CI/CD pipeline with one simple test
+3. cafes table (migration) and my data
+4. GET /api/cafes, with tests
+5. Cards in React, with tests
+6. Swipe and favourites
+7. Filters, study score, surprise me, with tests
+8. Map
+9. Cafe passport
+10. Reviews: table, API, form, bot check, approval, with tests
+11. Playwright journeys, logs, rollback practice, README

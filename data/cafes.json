@@ -1,0 +1,16 @@
+[
+  {
+    "name": "EXAMPLE - replace with my cafe",
+    "area": "Malabe",
+    "lat": null,
+    "lng": null,
+    "price_lkr": null,
+    "moods": ["study"],
+    "wifi": null,
+    "plugs": null,
+    "quiet": null,
+    "ac": null,
+    "indoor": null,
+    "my_note": ""
+  }
+]
