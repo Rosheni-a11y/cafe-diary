@@ -1,0 +1,9 @@
+// Cloudflare settings for the backend Worker.
+{
+  "name": "cafe-diary-api",
+  "main": "src/main.py",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["python_workers"],
+  // Turn on Workers logs so we can see errors (PRD: monitoring).
+  "observability": { "enabled": true }
+}

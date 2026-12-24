@@ -1,0 +1,22 @@
+[project]
+name = "backend"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "workers-py>=1.17.10",
+    "workers-runtime-sdk>=1.9.7",
+]
+
+
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

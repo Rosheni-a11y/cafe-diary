@@ -6,3 +6,12 @@ node_modules/
 dist/
 design/*.png
 design/*.jpg
+
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv-workers/
+python_modules/
+pylock.toml
+
+
