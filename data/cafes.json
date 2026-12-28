@@ -1,16 +1,32 @@
 [
   {
-    "name": "EXAMPLE - replace with my cafe",
-    "area": "Malabe",
-    "lat": null,
-    "lng": null,
-    "price_lkr": null,
-    "moods": ["study"],
-    "wifi": null,
-    "plugs": null,
-    "quiet": null,
-    "ac": null,
-    "indoor": null,
-    "my_note": ""
+    "id": 1,
+    "name": "Neko & Kopi",
+    "area": "Nawala Road",
+    "lat": 6.8888296,
+    "lng": 79.8871021,
+    "price_lkr": 2000,
+    "moods": ["chill", "date", "friends"],
+    "wifi": true,
+    "plugs": true,
+    "quiet": false,
+    "ac": true,
+    "indoor": true,
+    "my_note": "A cosy place to meet friends or go on a date, and see the cats. They walk around freely, and you can pet them if you ask the owners. It isn't silent, and it smells a little of cats, but I felt comfortable. Really good food and service, and there's a library upstairs. It brought out my inner child."
+  },
+  {
+    "id": 2,
+    "name": "Peppermint Cafe",
+    "area": "Wijerama Mawatha, Colombo 7",
+    "lat": 6.911141,
+    "lng": 79.870945,
+    "price_lkr": 3000,
+    "moods": ["study", "chill", "date", "friends"],
+    "wifi": true,
+    "plugs": true,
+    "quiet": true,
+    "ac": false,
+    "indoor": true,
+    "my_note": "Fancy, really good food. It can be expensive, but the portions are big, and one plate is too much for me. You can chill and stay as long as you like, and I've seen people working there too. Good service. It's mostly open-air with fans, so it can get hot on very humid days, but there's a small AC area downstairs."
   }
 ]

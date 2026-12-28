@@ -5,5 +5,12 @@
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["python_workers"],
   // Turn on Workers logs so we can see errors (PRD: monitoring).
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cafe-diary-db",
+      "database_id": "615ae9aa-a6c8-4e19-a616-5d1c41826465"
+    }
+  ]
 }
