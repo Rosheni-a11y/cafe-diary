@@ -15,3 +15,7 @@ python_modules/
 pylock.toml
 
 
+
+# Photos I don't have permission to publish yet: they show on my laptop only.
+cafe-diary-photos/
+frontend/src/photos/

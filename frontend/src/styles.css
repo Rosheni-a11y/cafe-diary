@@ -213,8 +213,10 @@ button:focus-visible {
 .polaroid-photo {
   display: grid;
   place-items: center;
+  width: 100%;
   aspect-ratio: 1;
   background: var(--biscuit);
+  object-fit: cover;
 }
 
 .polaroid-caption {

@@ -1,3 +1,4 @@
+import { findPhoto } from "./photos.js";
 import Polaroid from "./Polaroid.jsx";
 import { priceText } from "./priceText.js";
 import { Link } from "./router.jsx";
@@ -23,7 +24,7 @@ export default function CafePage({ cafe }) {
           <Link to={`/explore?cafe=${cafe.slug}`} className="back">
             Back to the cafes
           </Link>
-          <Polaroid caption={cafe.area} />
+          <Polaroid photo={findPhoto(cafe.slug)} caption={cafe.area} />
           <div>
             <h1>{cafe.name}</h1>
             {cafe.my_note && <p>{cafe.my_note}</p>}
