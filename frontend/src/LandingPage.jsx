@@ -1,47 +1,32 @@
 import Bill from "./Bill.jsx";
 import breakfast from "./cover/breakfast.webp";
-import cornerTable from "./cover/corner-table.webp";
+import coffeeBar from "./cover/coffee-bar.webp";
 import latte from "./cover/latte.webp";
-import rainyWindow from "./cover/rainy-window.webp";
-import catSeat from "./drawings/cat-seat.svg";
+import recordPlayer from "./cover/record-player.webp";
+import catCup from "./drawings/cat-cup.svg";
 import HandUnderline from "./HandUnderline.jsx";
 import { Link } from "./router.jsx";
-
-// Pictures I may not publish. Git ignores them, so only my laptop has them and
-// the live site shows the drawings instead.
-const laptopOnly = import.meta.glob("./cover/laptop-only/*.webp", {
-  eager: true,
-  import: "default",
-});
-
-function myPictureOr(drawing, name) {
-  return laptopOnly[`./cover/laptop-only/${name}.webp`] ?? drawing;
-}
-
-const cassette = myPictureOr(null, "cassette");
 
 // The place decides where a picture lies on the table (see styles.css).
 const PICTURES = [
   {
-    place: "window",
-    url: cassette ?? rainyWindow,
-    description: cassette
-      ? "A clear cassette tape and earphones in warm sunlight"
-      : "A coffee and a pile of books by a rainy window",
+    place: "music",
+    url: recordPlayer,
+    description: "A record playing next to a warm lamp",
   },
   {
     place: "corner",
-    url: myPictureOr(cornerTable, "corner-table"),
-    description: "A small round table with a coffee, in a sunny corner",
+    url: coffeeBar,
+    description: "A barista making coffee under two menu boards",
   },
   {
     place: "breakfast",
-    url: myPictureOr(breakfast, "breakfast"),
-    description: "A coffee, a croissant and a pink rose on a wooden table",
+    url: breakfast,
+    description: "A latte, cheesecake and a croissant on a round table",
   },
   {
     place: "latte",
-    url: myPictureOr(latte, "latte"),
+    url: latte,
     description: "Milk being poured into a cup of coffee",
   },
 ];
@@ -74,7 +59,7 @@ export default function LandingPage({ cafes }) {
         </Bill>
         {/* Empty alt: the drawing is decoration, so screen readers skip it. */}
         <img
-          src={catSeat}
+          src={catCup}
           alt=""
           className="sticker"
           width="1050"

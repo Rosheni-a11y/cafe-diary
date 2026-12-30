@@ -240,7 +240,7 @@ button:focus-visible {
 }
 
 /* This one is wide, like a postcard. */
-.window img {
+.music img {
   aspect-ratio: 8 / 7;
 }
 
@@ -275,7 +275,7 @@ button:focus-visible {
   width: 45%;
 }
 
-.window {
+.music {
   --tilt: -3deg;
 
   top: 26%;
@@ -287,14 +287,14 @@ button:focus-visible {
   --tilt: 4deg;
 
   top: 43%;
-  left: -9%;
+  right: -9%;
   width: 41%;
 }
 
 .table .bill {
   /* From the bottom, so a longer bill never covers the button below. */
   bottom: 0;
-  right: -5%;
+  left: -5%;
   width: max(56%, 11rem);
   transform: rotate(3deg);
 }
@@ -306,7 +306,7 @@ button:focus-visible {
 
 .table .sticker {
   bottom: 0;
-  left: -4%;
+  right: 13%;
   width: 46%;
   height: auto;
   transform: rotate(-3deg);
@@ -811,7 +811,7 @@ button:focus-visible {
     width: calc(20 * var(--size));
   }
 
-  .window {
+  .music {
     --tilt: 4deg;
 
     top: -4%;
@@ -821,6 +821,7 @@ button:focus-visible {
 
   .latte {
     top: auto;
+    right: auto;
     bottom: -5%;
     left: 6%;
     width: calc(19 * var(--size));
@@ -833,8 +834,10 @@ button:focus-visible {
   }
 
   .table .bill {
-    right: 3%;
+    /* Tucked a little behind the cat. */
+    right: calc(2% + 13.4 * var(--size));
     bottom: 2%;
+    left: auto;
     width: max(14rem, calc(21 * var(--size)));
     text-align: left;
     transform: rotate(-3deg);
@@ -845,9 +848,8 @@ button:focus-visible {
   }
 
   .table .sticker {
-    right: 23%;
+    right: 2%;
     bottom: 3%;
-    left: auto;
     width: calc(18 * var(--size));
   }
 }

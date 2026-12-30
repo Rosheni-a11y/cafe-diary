@@ -35,7 +35,7 @@ Main button: Milk text on Roast.
 - Any drawing uses the colours above
 
 ## Screens
-1. Landing: the name "The Corner Seat", with "My Sri Lanka cafe diary" handwritten below. The whole screen is a cafe table, with coffee pictures scattered around the title, a cafe bill with "My usual order" and the number of cafes (no cafe names or cafe photos here), and my drawing of a cat in the corner seat. One "Explore" button
+1. Landing: the name "The Corner Seat", with "My Sri Lanka cafe diary" handwritten below. The whole screen is a cafe table, with coffee pictures scattered around the title, a cafe bill with "My usual order" and the number of cafes (no cafe names or cafe photos here), and my drawing of a cat sitting in a coffee cup. One "Explore" button
 2. Explore: a pretend town map behind everything, the site name big at the top left (it links to the start page), and in the middle photo cards stacked like a deck of cards. Only the top one is readable, with the cafe photo, name, area and a price tag. Swipe or the right arrow button sends it to the back, the left arrow button brings it back, counter "1 of 2", and a handwritten line "Swipe the polaroids". My drawing asks "Where shall we sit today?" on laptops. Tapping it opens the cafe
 3. Cafe details (own link, e.g. /cafes/neko-and-kopi, works after refresh): big photo (my drawing if there is none), a card with all cafe details, my note in a speech bubble and the price as a small bill, study score, reviews, review form, back button to the same card
 4. Map: cafe pins in Cherry, tapping a pin opens a small photo card
