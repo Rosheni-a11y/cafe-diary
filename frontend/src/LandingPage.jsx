@@ -47,6 +47,9 @@ export default function LandingPage({ cafes }) {
         </h1>
         <p>My Sri Lanka cafe diary</p>
       </div>
+      <Link to="/explore" className="button">
+        Explore
+      </Link>
       <div className="table">
         {PICTURES.map(({ place, url, description }) => (
           <div key={place} className={`picture ${place}`}>
@@ -66,9 +69,6 @@ export default function LandingPage({ cafes }) {
           height="1000"
         />
       </div>
-      <Link to="/explore" className="button">
-        Explore
-      </Link>
     </div>
   );
 }

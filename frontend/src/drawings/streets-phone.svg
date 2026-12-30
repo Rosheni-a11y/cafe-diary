@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720" width="400" height="720" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The same imaginary town as streets.svg, drawn tall for phones. -->
+  <rect width="400" height="720" fill="#E2D9C9"/>
+  <path fill="#D9CEBB" d="M20 130h38v30H20zM6 300h28v46H6zM350 190h36v50h-36zM10 560h44v34H10zM330 420h50v34h-50zM150 672h52v30h-52zM120 84h50v22h-50z"/>
+  <g stroke="#EFE8DC">
+    <path stroke-width="20" d="M-10 200C120 170 260 230 410 160M80-10C100 180 50 420 90 730"/>
+    <path stroke-width="15" d="M-10 480C120 450 270 520 410 480M310-10C290 200 340 460 300 730"/>
+    <path stroke-width="10" d="M-10 80C130 50 280 100 410 60M-10 640C140 610 270 670 410 630M200 500C190 580 220 660 200 730"/>
+  </g>
+  <path stroke="#2E231B" stroke-width="3" stroke-dasharray="1.500 9" d="M366 100C396 170 374 250 384 330S398 500 380 556 354 610 368 650"/>
+  <path fill="#B3261E" d="M368 602a19 19 0 0 0-19 19c0 13 19 29 19 29s19-16 19-29a19 19 0 0 0-19-19Zm0 26a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>
+</svg>

@@ -169,8 +169,8 @@ button:focus-visible {
 /* Landing page: things lying on a cafe table */
 .landing {
   display: grid;
-  align-content: space-between;
-  gap: 1.5rem;
+  align-content: start;
+  gap: 1.75rem;
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
@@ -199,13 +199,14 @@ button:focus-visible {
   display: inline-block;
 }
 
-/* Everything on the table is sized in % of it, so the pile keeps its shape. */
+/* Two photos side by side, two more below them, then the bill and the cat. */
 .table {
   container-type: inline-size;
   position: relative;
   justify-self: center;
-  width: min(100%, 27rem, 46svh);
-  aspect-ratio: 1 / 1.28;
+  width: min(100%, 27rem);
+  /* The photos shrink with the screen. The bill's text (14.5rem) doesn't. */
+  height: calc(1.26 * min(88vw, 27rem) + 14.5rem);
 }
 
 .table > * {
@@ -262,39 +263,39 @@ button:focus-visible {
 .corner {
   --tilt: -5deg;
 
-  top: 2%;
-  left: -7%;
-  width: 47%;
+  top: 2cqw;
+  left: 0;
+  width: 46%;
 }
 
 .breakfast {
   --tilt: 5deg;
 
-  top: 0;
-  right: -7%;
-  width: 45%;
+  top: 8cqw;
+  right: 0;
+  width: 46%;
 }
 
 .music {
   --tilt: -3deg;
 
-  top: 26%;
-  left: 27%;
-  width: 46%;
+  top: 82cqw;
+  right: 0;
+  width: 48%;
 }
 
 .latte {
   --tilt: 4deg;
 
-  top: 43%;
-  right: -9%;
-  width: 41%;
+  top: 72cqw;
+  left: 1%;
+  width: 43%;
 }
 
 .table .bill {
   /* From the bottom, so a longer bill never covers the button below. */
   bottom: 0;
-  left: -5%;
+  left: 0;
   width: max(56%, 11rem);
   transform: rotate(3deg);
 }
@@ -306,7 +307,7 @@ button:focus-visible {
 
 .table .sticker {
   bottom: 0;
-  right: 13%;
+  right: 8%;
   width: 46%;
   height: auto;
   transform: rotate(-3deg);
@@ -393,7 +394,8 @@ button:focus-visible {
 
 /* Explore: the deck of cards, lying on a map */
 #root:has(.explore) {
-  background: url("./drawings/streets.svg") center / cover;
+  /* From the right, so the red pin is never cut off. */
+  background: url("./drawings/streets-phone.svg") right bottom / cover;
 }
 
 .explore {
@@ -409,8 +411,7 @@ button:focus-visible {
 
 .deck {
   display: grid;
-  /* The card also has to fit the height, so the buttons stay on screen. */
-  width: min(76vw, 24rem, max(13rem, 75svh - 21rem));
+  width: min(82vw, 24rem);
   margin: 0.75rem 0 1.25rem;
   padding: 0;
   list-style: none;
@@ -446,7 +447,7 @@ button:focus-visible {
 }
 
 .cafe-card .cafe-photo {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   border-radius: 1.15rem;
 }
 
@@ -471,6 +472,39 @@ button:focus-visible {
 
 .cafe-card .place {
   padding: 0 0.5rem;
+}
+
+/* On a phone the name comes first, so the floating buttons never hide it. */
+@media (max-width: 47.99rem) {
+  .cafe-card {
+    display: grid;
+    grid-template-areas: "name" "place" "photo";
+    align-content: start;
+    padding-bottom: 0.75rem;
+  }
+
+  .cafe-card .cafe-name {
+    grid-area: name;
+    padding-top: 0.5rem;
+  }
+
+  .cafe-card .place {
+    grid-area: place;
+    padding-bottom: 0.7rem;
+  }
+
+  .cafe-card .cafe-photo {
+    grid-area: photo;
+  }
+
+  .cafe-card .price-tag {
+    position: static;
+    z-index: 1;
+    grid-area: photo;
+    align-self: start;
+    justify-self: end;
+    margin: 0.75rem;
+  }
 }
 
 .deck-card[data-depth="0"] {
@@ -560,10 +594,22 @@ button:focus-visible {
   line-height: 1;
 }
 
+/* On a phone the page scrolls, but these float at the bottom of the screen. */
 .deck-buttons {
   display: flex;
+  position: sticky;
+  z-index: 5;
+  bottom: 0.9rem;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  padding: 0.4rem;
+  border-radius: 2.5rem;
+  background: var(--milk);
+  box-shadow: var(--card-shadow);
+}
+
+.deck-buttons .quiet-button {
+  background: var(--oat);
 }
 
 .deck-buttons button {
@@ -580,9 +626,44 @@ button:focus-visible {
   text-align: center;
 }
 
-/* Only where there is room beside the deck. */
+/* On a phone the drawing sits next to the site name, talking to the left. */
 .explore-doodle {
-  display: none;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 4.5rem;
+  padding-right: calc(min(8rem, 29vw) + 1rem);
+}
+
+.explore-doodle img {
+  position: absolute;
+  right: 0;
+  bottom: -0.6rem;
+  width: min(8rem, 29vw);
+}
+
+.explore-doodle p {
+  position: relative;
+  max-width: 7em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 1.5rem;
+  background: var(--milk);
+  font-family: Caveat, cursive;
+  font-size: clamp(1.25rem, 6vw, 1.7rem);
+  line-height: 1;
+}
+
+.explore-doodle p::after {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: calc(100% - 0.6rem);
+  width: 1.2rem;
+  height: 0.9rem;
+  background: var(--milk);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 /* One cafe: a big photo with a card floating on it */
@@ -697,10 +778,64 @@ button:focus-visible {
   font-weight: 700;
 }
 
+/* A wide but short window: less empty space on Explore. */
+@media (min-width: 48rem) and (max-height: 41rem) {
+  .top-bar:has(+ main > .explore) {
+    padding-block: 0.4rem 0;
+  }
+
+  .explore {
+    gap: 0.4rem;
+    padding-block: 0 0.75rem;
+  }
+
+  .deck {
+    margin-block: 0.4rem 0.9rem;
+  }
+
+  .cafe-name {
+    padding-top: 0.6rem;
+    font-size: 1.8rem;
+  }
+}
+
+/* No room for the drawing here: the cafe matters more. */
+@media (min-width: 48rem) and (max-height: 33rem) {
+  .explore-doodle {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
-  /* The same pile as on a phone, only bigger. */
-  .table {
-    width: min(100%, 38rem, 46svh);
+  #root:has(.explore) {
+    background: url("./drawings/streets.svg") center / cover;
+  }
+
+  .explore {
+    --other-height: 27rem;
+  }
+
+  .explore-doodle p {
+    max-width: none;
+  }
+
+  /* The photo gets the height that everything else on the page leaves, so the
+     buttons stay on screen. */
+  .cafe-card .cafe-photo {
+    aspect-ratio: 3 / 4;
+    max-height: max(7rem, 100svh - var(--other-height));
+  }
+
+  .deck-buttons {
+    position: static;
+    gap: 1.5rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .deck-buttons .quiet-button {
+    background: var(--milk);
   }
 
   .cafe-page {
@@ -734,39 +869,37 @@ button:focus-visible {
 }
 
 @media (min-width: 60rem) and (min-height: 38rem) {
+  .explore {
+    --other-height: 24rem;
+  }
+
   .explore-doodle {
     display: block;
     position: absolute;
     bottom: 5%;
     left: 6%;
     width: min(21vw, 19rem);
+    padding: 0;
   }
 
   .explore-doodle img {
     display: block;
+    position: static;
     width: 100%;
   }
 
   .explore-doodle p {
-    position: relative;
     width: max-content;
     margin: 0 0 1.4rem 8%;
     padding: 0.8rem 1.3rem;
-    border-radius: 1.5rem;
-    background: var(--milk);
-    font-family: Caveat, cursive;
     font-size: clamp(1.4rem, 2vw, 1.8rem);
-    line-height: 1;
   }
 
   .explore-doodle p::after {
-    content: "";
-    position: absolute;
     top: calc(100% - 1px);
     left: 1.6rem;
     width: 1.5rem;
     height: 1.1rem;
-    background: var(--milk);
     clip-path: polygon(0 0, 100% 0, 10% 100%);
   }
 }
@@ -802,7 +935,7 @@ button:focus-visible {
     position: absolute;
     inset: 0;
     width: 100%;
-    aspect-ratio: auto;
+    height: auto;
   }
 
   .corner {
@@ -815,13 +948,13 @@ button:focus-visible {
     --tilt: 4deg;
 
     top: -4%;
+    right: auto;
     left: 25%;
     width: calc(18 * var(--size));
   }
 
   .latte {
     top: auto;
-    right: auto;
     bottom: -5%;
     left: 6%;
     width: calc(19 * var(--size));
