@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { annotate } from "rough-notation";
 
-const BRICK = "#a8352a";
+const COFFEE = "#80513a";
 
 /** Underlines its text as if with a pen. Only decoration. */
 export default function HandUnderline({ children }) {
@@ -17,7 +17,7 @@ export default function HandUnderline({ children }) {
       if (removed) return;
       line = annotate(textRef.current, {
         type: "underline",
-        color: BRICK,
+        color: COFFEE,
         strokeWidth: 3,
         padding: 0,
         animate: false,

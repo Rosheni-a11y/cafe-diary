@@ -1,7 +1,7 @@
 @font-face {
-  font-family: Fraunces;
-  src: url("./fonts/fraunces.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Abhaya Libre";
+  src: url("./fonts/abhaya-libre.woff2") format("woff2");
+  font-weight: 800;
   font-display: swap;
 }
 
@@ -13,9 +13,16 @@
 }
 
 @font-face {
-  font-family: Inter;
-  src: url("./fonts/inter.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "Alegreya Sans";
+  src: url("./fonts/alegreya-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("./fonts/alegreya-sans-bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -29,11 +36,9 @@
 /* Colours come from design/DESIGN.md. */
 :root {
   --paper: #f6ecdf;
-  --espresso: #2a1813;
+  --espresso: #3b211a;
   --coffee: #80513a;
-  --brick: #a8352a;
   --biscuit: #d8b28f;
-  --photo-paper: #fffdf8;
   --side-space: clamp(1.25rem, 6vw, 5rem);
 }
 
@@ -47,28 +52,28 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--espresso);
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-family: "Alegreya Sans", "Trebuchet MS", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.5;
 }
 
 h1,
 h2 {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: "Abhaya Libre", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.75rem, 11vw, 6rem);
-  line-height: 1;
+  font-size: clamp(3.2rem, 12.5vw, 7rem);
+  line-height: 0.9;
 }
 
 h2 {
-  font-size: clamp(2rem, 7vw, 3.25rem);
-  line-height: 1.1;
+  font-size: clamp(2.4rem, 8vw, 3.9rem);
+  line-height: 1;
 }
 
 p {
@@ -83,12 +88,12 @@ button {
   background: var(--espresso);
   color: var(--paper);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
 button:focus-visible {
-  outline: 3px solid var(--brick);
+  outline: 3px solid var(--coffee);
   outline-offset: 3px;
 }
 
@@ -109,7 +114,7 @@ button:focus-visible {
 
 .handwritten {
   display: inline-block;
-  color: var(--brick);
+  color: var(--coffee);
   font-family: Caveat, cursive;
   font-size: 1.25em;
   line-height: 0.8;
@@ -138,7 +143,11 @@ button:focus-visible {
 }
 
 .page:nth-child(odd) {
-  background: var(--espresso);
+  background: var(--biscuit);
+}
+
+.page:nth-child(even) {
+  background: var(--coffee);
   color: var(--paper);
 }
 
@@ -155,7 +164,7 @@ button:focus-visible {
 
 .price {
   margin: 0.75rem 0 1rem;
-  color: var(--coffee);
+  font-size: 1.0625rem;
   font-family: "Special Elite", "Courier New", monospace;
 }
 
@@ -163,13 +172,9 @@ button:focus-visible {
   position: relative;
   width: min(82%, 20rem);
   padding: 0.85rem 0.85rem 0;
-  background: var(--photo-paper);
-  box-shadow: 0 2px 3px rgb(42 24 19 / 25%);
+  background: var(--paper);
+  box-shadow: 0 2px 3px rgb(59 33 26 / 35%);
   transform: rotate(-2.5deg);
-}
-
-.page:nth-child(odd) .price {
-  color: var(--biscuit);
 }
 
 /* The strip of tape */
@@ -180,7 +185,8 @@ button:focus-visible {
   left: 34%;
   width: 6.5rem;
   height: 1.8rem;
-  background: var(--biscuit);
+  /* Biscuit tape would disappear on a Biscuit page. */
+  background: var(--coffee);
   opacity: 0.85;
   transform: rotate(-3deg);
 }
@@ -189,8 +195,8 @@ button:focus-visible {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  background: var(--paper);
-  color: var(--coffee);
+  background: var(--biscuit);
+  color: var(--espresso);
 }
 
 .polaroid-caption {
@@ -208,10 +214,16 @@ button:focus-visible {
 
 .page:nth-child(even) .polaroid::before {
   left: 12%;
+  background: var(--biscuit);
   transform: rotate(4deg);
 }
 
 @media (min-width: 48rem) {
+  /* Small enough to keep "Sri Lanka" on one line beside the drawing. */
+  h1 {
+    font-size: clamp(4rem, 8.6vw, 6.5rem);
+  }
+
   .cover {
     grid-template-columns: 1.5fr 1fr;
     align-items: end;
