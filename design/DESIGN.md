@@ -10,14 +10,12 @@ Take the mood only. Do not copy its logo, name, photos, drawings, text or exact 
 | Name | Code | Use |
 |---|---|---|
 | Paper | #F6ECDF | Page background |
-| Espresso | #2A1813 | Text, main buttons, dark section |
+| Espresso | #2A1813 | Text, main buttons, every other section background |
 | Coffee | #80513A | Secondary text, outlines |
 | Brick | #A8352A | Handwritten accents, stars |
-| Blush | #F2DCD3 | Alternate section background |
-| Biscuit | #D8B28F | Tape, stamps |
-| Sage | #A9C3B0 | Second tape colour, tags |
+| Biscuit | #D8B28F | Tape, stamps, tags, small text on Espresso |
 
-Main button: Paper text on Espresso. Brick text only on Paper or Blush.
+Main button: Paper text on Espresso. Brick text only on Paper.
 
 ## Fonts (Google Fonts)
 - Headings: Fraunces
@@ -30,7 +28,7 @@ Main button: Paper text on Espresso. Brick text only on Paper or Blush.
 - Strips of washi tape holding photos
 - Sticky notes for opening hours and reviews
 - Big serif headings mixed with one handwritten word
-- Sections alternate: paper, blush, espresso
+- Sections alternate: paper, espresso
 - A few doodles of my own, drawn on paper and scanned
 
 ## Screens
