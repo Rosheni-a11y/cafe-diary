@@ -36,6 +36,21 @@ function follow(name) {
   fireEvent.click(screen.getByRole("link", { name }));
 }
 
+/** Drags the top card sideways, then lets go, like a finger or a mouse. */
+function drag(name, distance) {
+  const card = screen.getByRole("link", { name });
+  const pointer = { pointerId: 1, isPrimary: true, button: 0 };
+  fireEvent.pointerDown(card, { ...pointer, buttons: 1, clientX: 200 });
+  fireEvent.pointerMove(card, {
+    ...pointer,
+    buttons: 1,
+    clientX: 200 + distance,
+  });
+  fireEvent.pointerUp(card, { ...pointer, clientX: 200 + distance });
+  // A mouse also sends a click when it lets go.
+  fireEvent.click(card, { detail: 1 });
+}
+
 function counter() {
   return screen.getByRole("status").textContent;
 }
@@ -43,6 +58,8 @@ function counter() {
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn());
   vi.stubGlobal("scrollTo", vi.fn());
+  // jsdom doesn't have this one.
+  Element.prototype.setPointerCapture = vi.fn();
   fetch.mockImplementation(async () => answer(cafes));
 });
 
@@ -72,6 +89,50 @@ test("Next cafe and Previous move through the deck and go round", async () => {
   expect(counter()).toBe("1 of 2: Test & Cafe");
   press("Previous");
   expect(counter()).toBe("2 of 2: Cafe Two");
+});
+
+test.each([
+  ["left", -120],
+  ["right", 120],
+])("a swipe to the %s sends the top card to the back", async (_, distance) => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  drag(/Test & Cafe/, distance);
+
+  expect(counter()).toBe("2 of 2: Cafe Two");
+  expect(window.location.pathname).toBe("/explore");
+});
+
+test("a small drag changes nothing and doesn't open the cafe", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  drag(/Test & Cafe/, 30);
+
+  expect(counter()).toBe("1 of 2: Test & Cafe");
+  expect(window.location.pathname).toBe("/explore");
+});
+
+test("a tap with a little wobble still opens the cafe", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  drag(/Test & Cafe/, 4);
+
+  expect(window.location.pathname).toBe("/cafes/test-and-cafe");
+});
+
+test("the keyboard still opens a cafe after a drag", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  drag(/Test & Cafe/, 30);
+  fireEvent.click(screen.getByRole("link", { name: /Test & Cafe/ }), {
+    detail: 0,
+  });
+
+  expect(window.location.pathname).toBe("/cafes/test-and-cafe");
 });
 
 test("only the top card can be used", async () => {

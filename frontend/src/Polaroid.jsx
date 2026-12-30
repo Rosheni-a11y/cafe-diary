@@ -1,4 +1,4 @@
-export default function Polaroid({ photo, caption, children }) {
+export default function Polaroid({ photo, caption }) {
   return (
     <div className="polaroid">
       {photo ? (
@@ -11,7 +11,6 @@ export default function Polaroid({ photo, caption, children }) {
         <div className="polaroid-photo">Photo coming soon</div>
       )}
       {caption && <p className="polaroid-caption">{caption}</p>}
-      {children}
     </div>
   );
 }

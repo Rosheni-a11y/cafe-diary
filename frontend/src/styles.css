@@ -236,6 +236,8 @@ button:focus-visible {
   padding: 1.5rem var(--side-space) 2.5rem;
   background: var(--coffee);
   color: var(--paper);
+  /* A card swiped to the right must not make the page scroll sideways. */
+  overflow-x: clip;
 }
 
 .deck {
@@ -252,6 +254,16 @@ button:focus-visible {
   transition:
     transform 300ms ease,
     opacity 300ms ease;
+  /* Sideways is for swiping. Scrolling and zooming still work. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+/* The card follows the finger at once. Letting go turns the slide back on. */
+.deck-card[data-dragging][data-depth="0"] {
+  transform: translateX(var(--drag-x)) rotate(-1.5deg);
+  transition: none;
+  animation: none;
 }
 
 .deck-card a {
@@ -264,15 +276,7 @@ button:focus-visible {
 }
 
 .deck-card .polaroid-caption {
-  padding-bottom: 0;
   font-size: 2.1rem;
-}
-
-.open-hint {
-  display: block;
-  padding: 0.2rem 0.25rem 0.9rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .deck-card[data-depth="0"] {
@@ -307,13 +311,15 @@ button:focus-visible {
   0% {
     z-index: 4;
     opacity: 1;
-    transform: rotate(-1.5deg);
+    transform: translateX(var(--drag-x, 0)) rotate(-1.5deg);
   }
 
   50% {
     z-index: 4;
     opacity: 1;
-    transform: translateX(-85%) rotate(-9deg);
+    /* A swipe to the right (1) goes right. The button goes left (-1). */
+    transform: translateX(calc(var(--throw-side, -1) * 85%))
+      rotate(calc(var(--throw-side, -1) * 9deg));
   }
 
   51% {
