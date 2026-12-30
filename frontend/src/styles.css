@@ -1,0 +1,247 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("./fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Caveat;
+  src: url("./fonts/caveat.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src: url("./fonts/special-elite.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Colours come from design/DESIGN.md. */
+:root {
+  --paper: #f6ecdf;
+  --espresso: #2a1813;
+  --coffee: #80513a;
+  --brick: #a8352a;
+  --biscuit: #d8b28f;
+  --photo-paper: #fffdf8;
+  --side-space: clamp(1.25rem, 6vw, 5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--espresso);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 11vw, 6rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--espresso);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--brick);
+  outline-offset: 3px;
+}
+
+/* The cover: title and drawing */
+.cover {
+  display: grid;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem var(--side-space) 2rem;
+}
+
+.cover img {
+  width: min(100%, 19rem);
+  height: auto;
+  margin-left: auto;
+}
+
+.handwritten {
+  display: inline-block;
+  color: var(--brick);
+  font-family: Caveat, cursive;
+  font-size: 1.25em;
+  line-height: 0.8;
+  letter-spacing: 0;
+}
+
+.message {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem var(--side-space) 4rem;
+}
+
+.message button {
+  margin-top: 1rem;
+}
+
+/* One diary page for each cafe */
+.pages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  padding: 3.5rem var(--side-space) 4rem;
+}
+
+.page:nth-child(odd) {
+  background: var(--espresso);
+  color: var(--paper);
+}
+
+.cafe {
+  display: grid;
+  gap: 2rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.cafe-words {
+  max-width: 34rem;
+}
+
+.price {
+  margin: 0.75rem 0 1rem;
+  color: var(--coffee);
+  font-family: "Special Elite", "Courier New", monospace;
+}
+
+.polaroid {
+  position: relative;
+  width: min(82%, 20rem);
+  padding: 0.85rem 0.85rem 0;
+  background: var(--photo-paper);
+  box-shadow: 0 2px 3px rgb(42 24 19 / 25%);
+  transform: rotate(-2.5deg);
+}
+
+.page:nth-child(odd) .price {
+  color: var(--biscuit);
+}
+
+/* The strip of tape */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: 34%;
+  width: 6.5rem;
+  height: 1.8rem;
+  background: var(--biscuit);
+  opacity: 0.85;
+  transform: rotate(-3deg);
+}
+
+.polaroid-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--paper);
+  color: var(--coffee);
+}
+
+.polaroid-caption {
+  padding: 0.6rem 0.25rem 0.9rem;
+  color: var(--espresso);
+  font-family: Caveat, cursive;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.page:nth-child(even) .polaroid {
+  margin-left: auto;
+  transform: rotate(1.75deg);
+}
+
+.page:nth-child(even) .polaroid::before {
+  left: 12%;
+  transform: rotate(4deg);
+}
+
+@media (min-width: 48rem) {
+  .cover {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+    padding-block: 4rem 3rem;
+  }
+
+  .cover img {
+    width: 100%;
+  }
+
+  .page {
+    padding-block: 5rem;
+  }
+
+  .cafe {
+    grid-template-columns: 20rem 1fr;
+    gap: 4.5rem;
+    align-items: center;
+  }
+
+  .polaroid {
+    width: 100%;
+  }
+
+  .page:nth-child(even) .cafe {
+    grid-template-columns: 1fr 17rem;
+  }
+
+  .page:nth-child(even) .cafe-words {
+    order: -1;
+    justify-self: end;
+  }
+}
