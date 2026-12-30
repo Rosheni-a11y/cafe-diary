@@ -57,6 +57,23 @@ body {
   line-height: 1.5;
 }
 
+/* Fills the screen, so a short page has no empty strip below it. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  display: grid;
+  flex: 1;
+}
+
+/* Main gets focus only when the page changes, so it needs no outline. */
+main:focus {
+  outline: none;
+}
+
 h1,
 h2 {
   margin: 0;
@@ -67,49 +84,112 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(3.2rem, 12.5vw, 7rem);
-  line-height: 0.9;
+  font-size: clamp(2.8rem, 9vw, 4.5rem);
+  line-height: 0.95;
 }
 
 h2 {
-  font-size: clamp(2.4rem, 8vw, 3.9rem);
-  line-height: 1;
+  font-size: 1.9rem;
+  line-height: 1.1;
 }
 
 p {
   margin: 0;
 }
 
-button {
-  min-height: 44px;
-  padding: 0.6rem 1.4rem;
-  border: 0;
+a {
+  color: inherit;
+}
+
+button,
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.55rem 1.6rem;
+  border: 2px solid var(--espresso);
   border-radius: 4px;
   background: var(--espresso);
   color: var(--paper);
   font: inherit;
   font-weight: 700;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
+.quiet-button {
+  background: transparent;
+  color: inherit;
+}
+
+a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--coffee);
-  outline-offset: 3px;
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
 }
 
-/* The cover: title and drawing */
-.cover {
+/* Their own text is Paper, which would not show around the button. */
+.button:focus-visible,
+button:focus-visible {
+  outline-color: var(--espresso);
+}
+
+.only-for-screen-readers {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.top-bar {
+  padding: 0.9rem var(--side-space);
+}
+
+.top-bar a {
+  display: inline-block;
+  padding: 0.3rem 0;
+  font-family: "Abhaya Libre", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.message {
   display: grid;
-  gap: 1rem;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 2.5rem var(--side-space) 2rem;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: 2rem var(--side-space) 5rem;
 }
 
-.cover img {
-  width: min(100%, 19rem);
+/* Landing page */
+.landing {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem var(--side-space) 3rem;
+}
+
+.landing h1 {
+  font-size: clamp(3.2rem, 15vw, 6.5rem);
+  line-height: 0.9;
+}
+
+.landing img {
+  justify-self: end;
+  width: min(100%, 24rem);
   height: auto;
-  margin-left: auto;
+}
+
+.landing .button {
+  padding-inline: 2.75rem;
+  font-size: 1.35rem;
 }
 
 .handwritten {
@@ -121,74 +201,13 @@ button:focus-visible {
   letter-spacing: 0;
 }
 
-.message {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 1rem var(--side-space) 4rem;
-}
-
-.message button {
-  margin-top: 1rem;
-}
-
-/* One diary page for each cafe */
-.pages {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.page {
-  padding: 3.5rem var(--side-space) 4rem;
-}
-
-.page:nth-child(odd) {
-  background: var(--biscuit);
-}
-
-.page:nth-child(even) {
-  background: var(--coffee);
-  color: var(--paper);
-}
-
-.cafe {
-  display: grid;
-  gap: 2rem;
-  max-width: 62rem;
-  margin: 0 auto;
-}
-
-.cafe-words {
-  max-width: 34rem;
-}
-
-.price {
-  margin: 0.75rem 0 1rem;
-  font-size: 1.0625rem;
-  font-family: "Special Elite", "Courier New", monospace;
-}
-
+/* Polaroids */
 .polaroid {
   position: relative;
-  width: min(82%, 20rem);
   padding: 0.85rem 0.85rem 0;
   background: var(--paper);
-  box-shadow: 0 2px 3px rgb(59 33 26 / 35%);
-  transform: rotate(-2.5deg);
-}
-
-/* The strip of tape */
-.polaroid::before {
-  content: "";
-  position: absolute;
-  top: -0.9rem;
-  left: 34%;
-  width: 6.5rem;
-  height: 1.8rem;
-  /* Biscuit tape would disappear on a Biscuit page. */
-  background: var(--coffee);
-  opacity: 0.85;
-  transform: rotate(-3deg);
+  color: var(--espresso);
+  box-shadow: 0 2px 4px rgb(59 33 26 / 40%);
 }
 
 .polaroid-photo {
@@ -196,64 +215,302 @@ button:focus-visible {
   place-items: center;
   aspect-ratio: 1;
   background: var(--biscuit);
-  color: var(--espresso);
 }
 
 .polaroid-caption {
   padding: 0.6rem 0.25rem 0.9rem;
-  color: var(--espresso);
   font-family: Caveat, cursive;
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
-.page:nth-child(even) .polaroid {
-  margin-left: auto;
-  transform: rotate(1.75deg);
+/* Explore: the deck of cards */
+.explore {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem var(--side-space) 2.5rem;
+  background: var(--coffee);
+  color: var(--paper);
 }
 
-.page:nth-child(even) .polaroid::before {
-  left: 12%;
+.deck {
+  display: grid;
+  width: min(74vw, 21rem, 44svh);
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-card {
+  /* Every card sits in the same place, so they make a pile. */
+  grid-area: 1 / 1;
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+}
+
+.deck-card a {
+  display: block;
+  text-decoration: none;
+}
+
+.deck-card a:focus-visible {
+  outline-color: var(--paper);
+}
+
+.deck-card .polaroid-caption {
+  padding-bottom: 0;
+  font-size: 2.1rem;
+}
+
+.open-hint {
+  display: block;
+  padding: 0.2rem 0.25rem 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deck-card[data-depth="0"] {
+  z-index: 3;
+  transform: rotate(-1.5deg);
+}
+
+.deck-card[data-depth="1"] {
+  z-index: 2;
+  transform: translate(0.9rem, 0.4rem) rotate(3.5deg);
+}
+
+.deck-card[data-depth="2"] {
+  z-index: 1;
+  transform: translate(-0.9rem, 0.6rem) rotate(-4deg);
+}
+
+.deck-card[data-depth="3"] {
+  z-index: 0;
+  opacity: 0;
+}
+
+.deck-card[data-move="to-back"]:not([data-depth="0"]) {
+  animation: to-back 450ms ease;
+}
+
+.deck-card[data-move="to-front"][data-depth="0"] {
+  animation: to-front 450ms ease;
+}
+
+@keyframes to-back {
+  0% {
+    z-index: 4;
+    opacity: 1;
+    transform: rotate(-1.5deg);
+  }
+
+  50% {
+    z-index: 4;
+    opacity: 1;
+    transform: translateX(-85%) rotate(-9deg);
+  }
+
+  51% {
+    z-index: 0;
+  }
+}
+
+@keyframes to-front {
+  0% {
+    z-index: 0;
+  }
+
+  49% {
+    z-index: 0;
+  }
+
+  50% {
+    z-index: 4;
+    opacity: 1;
+    transform: translateX(-85%) rotate(-9deg);
+  }
+
+  100% {
+    z-index: 4;
+  }
+}
+
+.counter {
+  font-family: "Special Elite", "Courier New", monospace;
+}
+
+.deck-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: min(100%, 24rem);
+}
+
+.explore .quiet-button {
+  border-color: var(--paper);
+}
+
+.explore button:focus-visible {
+  outline-color: var(--paper);
+}
+
+/* One cafe */
+.cafe-top {
+  padding: 1rem var(--side-space) 3rem;
   background: var(--biscuit);
-  transform: rotate(4deg);
+}
+
+.cafe-top-inside,
+.cafe-details {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.back {
+  justify-self: start;
+  padding: 0.6rem 0;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.cafe-top .polaroid {
+  width: min(78%, 20rem);
+  transform: rotate(-2.5deg);
+}
+
+/* The strip of tape. Biscuit tape would disappear on a Biscuit page. */
+.cafe-top .polaroid::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: 34%;
+  width: 6.5rem;
+  height: 1.8rem;
+  background: var(--coffee);
+  opacity: 0.85;
+  transform: rotate(-3deg);
+}
+
+.cafe-top h1 {
+  margin-bottom: 1rem;
+}
+
+.cafe-top p {
+  max-width: 34rem;
+}
+
+.cafe-details {
+  /* The padding is inside, so add it to line up with the part above. */
+  max-width: calc(62rem + 2 * var(--side-space));
+  padding: 3rem var(--side-space) 5rem;
+  width: 100%;
+}
+
+.cafe-details h2 {
+  margin-bottom: 0.75rem;
+}
+
+.sticky-note {
+  align-self: start;
+  width: 13rem;
+  padding: 1.5rem 1.25rem 2.5rem;
+  background: var(--biscuit);
+  box-shadow: 0 2px 4px rgb(59 33 26 / 30%);
+  font-family: Caveat, cursive;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.moods li {
+  padding: 0.2rem 0.9rem;
+  background: var(--biscuit);
+}
+
+.moods li::first-letter {
+  text-transform: uppercase;
+}
+
+.facts {
+  max-width: 26rem;
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 2px dashed var(--biscuit);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
 }
 
 @media (min-width: 48rem) {
+  .landing {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    column-gap: 3rem;
+  }
+
   /* Small enough to keep "Sri Lanka" on one line beside the drawing. */
-  h1 {
+  .landing h1 {
+    align-self: end;
     font-size: clamp(4rem, 8.6vw, 6.5rem);
   }
 
-  .cover {
-    grid-template-columns: 1.5fr 1fr;
-    align-items: end;
-    padding-block: 4rem 3rem;
-  }
-
-  .cover img {
+  .landing img {
+    grid-area: 1 / 2 / 3 / 3;
     width: 100%;
   }
 
-  .page {
-    padding-block: 5rem;
+  .landing .button {
+    align-self: start;
   }
 
-  .cafe {
+  .cafe-top-inside {
     grid-template-columns: 20rem 1fr;
-    gap: 4.5rem;
+    column-gap: 4.5rem;
     align-items: center;
   }
 
-  .polaroid {
+  .back {
+    grid-column: 1 / -1;
+  }
+
+  .cafe-top .polaroid {
     width: 100%;
   }
 
-  .page:nth-child(even) .cafe {
-    grid-template-columns: 1fr 17rem;
+  .cafe-details {
+    grid-template-columns: 20rem 1fr;
+    column-gap: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card {
+    transition: none;
   }
 
-  .page:nth-child(even) .cafe-words {
-    order: -1;
-    justify-self: end;
+  .deck-card[data-move] {
+    animation: none !important;
   }
 }

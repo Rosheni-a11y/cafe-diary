@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import App from "./App.jsx";
@@ -6,72 +6,190 @@ import App from "./App.jsx";
 // Made-up cafes, so tests never need the real API.
 const cafe = {
   id: 1,
-  name: "Test Cafe",
+  name: "Test & Cafe",
   area: "Test Road",
   price_lkr: 1500,
+  moods: ["study", "chill"],
+  wifi: true,
+  plugs: false,
+  quiet: null,
+  ac: true,
+  indoor: true,
   my_note: "Nice corner seat",
 };
+const cafes = [cafe, { ...cafe, id: 2, name: "Cafe Two" }];
 
 function answer(body, status = 200) {
   return new Response(JSON.stringify(body), { status });
 }
 
+function openPage(address) {
+  window.history.replaceState(null, "", address);
+  return render(<App />);
+}
+
+function press(name) {
+  fireEvent.click(screen.getByRole("button", { name }));
+}
+
+function follow(name) {
+  fireEvent.click(screen.getByRole("link", { name }));
+}
+
+function counter() {
+  return screen.getByRole("status").textContent;
+}
+
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn());
+  vi.stubGlobal("scrollTo", vi.fn());
+  fetch.mockImplementation(async () => answer(cafes));
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("shows each cafe with its name, area, price and note", async () => {
-  fetch.mockResolvedValue(answer([cafe, { ...cafe, id: 2, name: "Cafe Two" }]));
+test("the landing page leads to the deck of cafes", async () => {
+  openPage("/");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "My Sri Lanka Cafe Diary",
+  );
 
-  render(<App />);
+  follow("Explore");
 
-  expect(
-    await screen.findByRole("heading", { name: "Test Cafe" }),
-  ).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "Cafe Two" })).toBeTruthy();
-  expect(screen.getAllByText("Test Road")).toHaveLength(2);
-  expect(screen.getAllByText("Around LKR 1,500 per person")).toHaveLength(2);
-  expect(screen.getAllByText("Nice corner seat")).toHaveLength(2);
+  expect(await screen.findByRole("heading", { name: "Explore" })).toBeTruthy();
+  expect(counter()).toBe("1 of 2: Test & Cafe");
+});
+
+test("Next cafe and Previous move through the deck and go round", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  press("Next cafe");
+  expect(counter()).toBe("2 of 2: Cafe Two");
+  press("Next cafe");
+  expect(counter()).toBe("1 of 2: Test & Cafe");
+  press("Previous");
+  expect(counter()).toBe("2 of 2: Cafe Two");
+});
+
+test("only the top card can be used", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  const cards = screen.getAllByRole("listitem");
+  expect(cards.map((card) => card.hasAttribute("inert"))).toEqual([
+    false,
+    true,
+  ]);
+});
+
+test("one cafe has no Next or Previous button", async () => {
+  fetch.mockImplementation(async () => answer([cafe]));
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  expect(counter()).toBe("1 of 1: Test & Cafe");
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+test("a card opens its cafe, and going back shows the same card", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+  press("Next cafe");
+
+  follow(/Cafe Two/);
+  expect(window.location.pathname).toBe("/cafes/cafe-two");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    "Cafe Two",
+  );
+
+  follow("Back to the cafes");
+  expect(counter()).toBe("2 of 2: Cafe Two");
+});
+
+test("the browser's Back button also returns to the same card", async () => {
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+  press("Next cafe");
+  follow(/Cafe Two/);
+
+  await act(async () => {
+    window.history.back();
+    await new Promise((resolve) =>
+      window.addEventListener("popstate", resolve, { once: true }),
+    );
+  });
+
+  expect(counter()).toBe("2 of 2: Cafe Two");
+});
+
+test("a cafe's own link shows all its details", async () => {
+  openPage("/cafes/test-and-cafe");
+  await screen.findByRole("heading", { name: "Test & Cafe" });
+
+  expect(document.title).toBe("Test & Cafe | My Sri Lanka Cafe Diary");
+  expect(screen.getByText("Test Road")).toBeTruthy();
+  expect(screen.getByText("Around LKR 1,500 per person")).toBeTruthy();
+  expect(screen.getByText("Nice corner seat")).toBeTruthy();
+  const moods = within(screen.getByRole("list")).getAllByRole("listitem");
+  expect(moods.map((mood) => mood.textContent)).toEqual(["study", "chill"]);
+  const fact = (label) => screen.getByText(label).nextSibling.textContent;
+  expect(fact("WiFi")).toBe("Yes");
+  expect(fact("Plugs")).toBe("No");
+  expect(fact("Quiet")).toBe("Unknown");
 });
 
 test("says when a price is unknown", async () => {
-  fetch.mockResolvedValue(answer([{ ...cafe, price_lkr: null }]));
-
-  render(<App />);
+  fetch.mockImplementation(async () => answer([{ ...cafe, price_lkr: null }]));
+  openPage("/cafes/test-and-cafe");
 
   expect(await screen.findByText("Price unknown")).toBeTruthy();
+});
+
+test("two cafes with the same name get different links", async () => {
+  fetch.mockImplementation(async () => answer([cafe, { ...cafe, id: 7 }]));
+  openPage("/cafes/test-and-cafe-7");
+
+  expect(await screen.findByRole("heading", { level: 1 })).toHaveProperty(
+    "textContent",
+    "Test & Cafe",
+  );
+});
+
+test("explains when a cafe or page doesn't exist", async () => {
+  const page = openPage("/cafes/nowhere");
+  expect(await screen.findByText("This cafe isn’t in the diary")).toBeTruthy();
+  page.unmount();
+
+  openPage("/nothing");
+  expect(await screen.findByText("This page doesn’t exist")).toBeTruthy();
 });
 
 test("shows a message while the cafes load", () => {
   fetch.mockReturnValue(new Promise(() => {}));
 
-  render(<App />);
+  openPage("/explore");
 
   expect(screen.getByRole("status").textContent).toBe("Opening the diary...");
 });
 
 test("says when there are no cafes", async () => {
-  fetch.mockResolvedValue(answer([]));
+  fetch.mockImplementation(async () => answer([]));
 
-  render(<App />);
+  openPage("/explore");
 
   expect(await screen.findByText(/no cafes in the diary/)).toBeTruthy();
 });
 
 test("shows an error, and Try again loads the cafes", async () => {
   fetch.mockResolvedValueOnce(answer({}, 500));
-  fetch.mockResolvedValueOnce(answer([cafe]));
 
-  render(<App />);
+  openPage("/explore");
   expect((await screen.findByRole("alert")).textContent).toMatch(/didn’t load/);
-  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  press("Try again");
 
-  expect(
-    await screen.findByRole("heading", { name: "Test Cafe" }),
-  ).toBeTruthy();
+  expect(await screen.findByRole("heading", { name: "Explore" })).toBeTruthy();
   expect(screen.queryByRole("alert")).toBeNull();
 });
