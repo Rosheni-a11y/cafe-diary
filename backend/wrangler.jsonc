@@ -1,6 +1,6 @@
 // Cloudflare settings for the backend Worker.
 {
-  "name": "cafe-diary-api",
+  "name": "cafe-diary",
   "main": "src/main.py",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["python_workers"],

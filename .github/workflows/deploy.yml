@@ -62,9 +62,9 @@ jobs:
         run: |
           curl --fail --silent --show-error \
             --retry 5 --retry-delay 5 --retry-all-errors \
-            https://cafe-diary-api.rosheni.workers.dev/api/health \
+            https://cafe-diary.rosheni.workers.dev/api/health \
             | grep '"status":"ok"'
           curl --fail --silent --show-error \
             --retry 5 --retry-delay 5 --retry-all-errors \
-            https://cafe-diary-api.rosheni.workers.dev/ \
+            https://cafe-diary.rosheni.workers.dev/ \
             | grep "My Sri Lanka Cafe Diary"
