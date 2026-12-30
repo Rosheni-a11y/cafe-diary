@@ -15,3 +15,17 @@ repos:
         language: system
         files: ^backend/.*\.py$
         pass_filenames: false
+
+      - id: eslint
+        name: ESLint
+        entry: npm --prefix frontend run lint
+        language: system
+        files: ^frontend/.*\.jsx?$
+        pass_filenames: false
+
+      - id: prettier
+        name: Prettier
+        entry: npm --prefix frontend run format:check
+        language: system
+        files: ^frontend/
+        pass_filenames: false
