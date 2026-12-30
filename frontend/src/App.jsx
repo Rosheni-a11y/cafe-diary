@@ -2,11 +2,13 @@ import { useEffect, useRef } from "react";
 
 import CafePage from "./CafePage.jsx";
 import ExplorePage from "./ExplorePage.jsx";
+import HandUnderline from "./HandUnderline.jsx";
 import LandingPage from "./LandingPage.jsx";
 import { Link, useAddress } from "./router.jsx";
 import { useCafes } from "./useCafes.js";
 
-const DIARY_NAME = "My Sri Lanka Cafe Diary";
+const DIARY_NAME = "The Corner Seat";
+const HOME_TITLE = `${DIARY_NAME} | My Sri Lanka Cafe Diary`;
 
 function Message({ children, linkTo, linkText }) {
   return (
@@ -42,7 +44,14 @@ function choosePage(address, cafes) {
   }
 
   const cafe = cafes.find(({ slug }) => slug === cafeSlug);
-  if (cafe) return { title: cafe.name, page: <CafePage cafe={cafe} /> };
+  if (cafe) {
+    return {
+      title: cafe.name,
+      page: <CafePage cafe={cafe} />,
+      // The photo starts at the very top, and the page has its own back link.
+      hidesTopBar: true,
+    };
+  }
   return {
     title: "Not found",
     page: (
@@ -60,11 +69,11 @@ export default function App() {
   const lastPath = useRef(address.pathname);
 
   const isLanding = address.pathname === "/";
-  const { title, page } =
+  const { title, page, hidesTopBar } =
     !isLanding && status === "ready" ? choosePage(address, cafes) : {};
 
   useEffect(() => {
-    document.title = title ? `${title} | ${DIARY_NAME}` : DIARY_NAME;
+    document.title = title ? `${title} | ${DIARY_NAME}` : HOME_TITLE;
   }, [title]);
 
   useEffect(() => {
@@ -77,13 +86,15 @@ export default function App() {
 
   return (
     <>
-      {!isLanding && (
+      {!isLanding && !hidesTopBar && (
         <header className="top-bar">
-          <Link to="/">{DIARY_NAME}</Link>
+          <Link to="/">
+            The Corner <HandUnderline>Seat</HandUnderline>
+          </Link>
         </header>
       )}
       <main ref={mainRef} tabIndex={-1}>
-        {isLanding && <LandingPage />}
+        {isLanding && <LandingPage cafes={cafes} />}
         {!isLanding && status === "loading" && (
           <p className="message" role="status">
             Opening the diary...

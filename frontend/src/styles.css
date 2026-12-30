@@ -35,10 +35,11 @@
 
 /* Colours come from design/DESIGN.md. */
 :root {
-  --paper: #f6ecdf;
-  --espresso: #3b211a;
-  --coffee: #80513a;
-  --biscuit: #d8b28f;
+  --oat: #e2d9c9;
+  --milk: #f6f3ee;
+  --roast: #2e231b;
+  --cherry: #b3261e;
+  --card-shadow: 0 14px 34px rgb(46 35 27 / 22%);
   --side-space: clamp(1.25rem, 6vw, 5rem);
 }
 
@@ -50,8 +51,8 @@
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--espresso);
+  background: var(--oat);
+  color: var(--roast);
   font-family: "Alegreya Sans", "Trebuchet MS", sans-serif;
   font-size: 1.2rem;
   line-height: 1.5;
@@ -104,12 +105,12 @@ a {
 button,
 .button {
   display: inline-block;
-  min-height: 48px;
-  padding: 0.55rem 1.6rem;
-  border: 2px solid var(--espresso);
-  border-radius: 4px;
-  background: var(--espresso);
-  color: var(--paper);
+  min-height: 52px;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--roast);
+  color: var(--milk);
   font: inherit;
   font-weight: 700;
   text-align: center;
@@ -118,8 +119,8 @@ button,
 }
 
 .quiet-button {
-  background: transparent;
-  color: inherit;
+  background: var(--milk);
+  color: var(--roast);
 }
 
 a:focus-visible,
@@ -128,10 +129,10 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* Their own text is Paper, which would not show around the button. */
+/* Their own text is Milk, which would not show around the button. */
 .button:focus-visible,
 button:focus-visible {
-  outline-color: var(--espresso);
+  outline-color: var(--roast);
 }
 
 .only-for-screen-readers {
@@ -144,15 +145,16 @@ button:focus-visible {
 }
 
 .top-bar {
-  padding: 0.9rem var(--side-space);
+  padding: 0.9rem var(--side-space) 0.5rem;
 }
 
 .top-bar a {
   display: inline-block;
-  padding: 0.3rem 0;
+  padding: 0.5rem 0;
   font-family: "Abhaya Libre", Georgia, serif;
-  font-size: 1.35rem;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
   font-weight: 800;
+  line-height: 1;
   text-decoration: none;
 }
 
@@ -164,27 +166,28 @@ button:focus-visible {
   padding: 2rem var(--side-space) 5rem;
 }
 
-/* Landing page */
+/* Landing page: things lying on a cafe table */
 .landing {
   display: grid;
-  align-content: center;
-  justify-items: start;
+  align-content: space-between;
   gap: 1.5rem;
   width: 100%;
-  max-width: 76rem;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 2rem var(--side-space) 3rem;
+  padding: 2.5rem var(--side-space) 2rem;
+  overflow-x: clip;
 }
 
 .landing h1 {
-  font-size: clamp(3.2rem, 15vw, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(3.4rem, 18.5vw, 7.5rem);
+  line-height: 0.88;
 }
 
-.landing img {
-  justify-self: end;
-  width: min(100%, 24rem);
-  height: auto;
+.landing-title p {
+  margin-top: 1rem;
+  font-family: Caveat, cursive;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  line-height: 1;
 }
 
 .landing .button {
@@ -192,58 +195,223 @@ button:focus-visible {
   font-size: 1.35rem;
 }
 
-.handwritten {
+.hand-underlined {
   display: inline-block;
-  color: var(--coffee);
-  font-family: Caveat, cursive;
-  font-size: 1.25em;
-  line-height: 0.8;
-  letter-spacing: 0;
 }
 
-/* Polaroids */
-.polaroid {
+/* Everything on the table is sized in % of it, so the pile keeps its shape. */
+.table {
+  container-type: inline-size;
   position: relative;
-  padding: 0.85rem 0.85rem 0;
-  background: var(--paper);
-  color: var(--espresso);
-  box-shadow: 0 2px 4px rgb(59 33 26 / 40%);
+  justify-self: center;
+  width: min(100%, 27rem, 46svh);
+  aspect-ratio: 1 / 1.28;
 }
 
-.polaroid-photo {
-  display: grid;
-  place-items: center;
+.table > * {
+  position: absolute;
+}
+
+.picture {
+  --tilt: 0deg;
+
+  padding: 0.45rem;
+  border-radius: 1.1rem;
+  background: var(--milk);
+  box-shadow: var(--card-shadow);
+  transform: rotate(var(--tilt));
+  transition: transform 200ms ease;
+}
+
+/* Like picking a photo up from the table. */
+@media (hover: hover) {
+  .picture:hover {
+    z-index: 1;
+    transform: rotate(0deg) scale(1.06);
+  }
+}
+
+.picture img {
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
-  background: var(--biscuit);
+  aspect-ratio: 3 / 4;
+  border-radius: 0.75rem;
   object-fit: cover;
 }
 
-.polaroid-caption {
-  padding: 0.6rem 0.25rem 0.9rem;
-  font-family: Caveat, cursive;
-  font-size: 1.7rem;
-  line-height: 1.1;
-  text-wrap: balance;
+/* This one is wide, like a postcard. */
+.window img {
+  aspect-ratio: 8 / 7;
 }
 
-/* Explore: the deck of cards */
-.explore {
+/* Tape */
+.corner::before,
+.breakfast::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.7rem;
+  left: 32%;
+  width: 36%;
+  height: 1.4rem;
+  background: color-mix(in srgb, var(--roast) 22%, var(--oat));
+  opacity: 0.85;
+  transform: rotate(-4deg);
+}
+
+.corner {
+  --tilt: -5deg;
+
+  top: 2%;
+  left: -7%;
+  width: 47%;
+}
+
+.breakfast {
+  --tilt: 5deg;
+
+  top: 0;
+  right: -7%;
+  width: 45%;
+}
+
+.window {
+  --tilt: -3deg;
+
+  top: 26%;
+  left: 27%;
+  width: 46%;
+}
+
+.latte {
+  --tilt: 4deg;
+
+  top: 43%;
+  left: -9%;
+  width: 41%;
+}
+
+.table .bill {
+  /* From the bottom, so a longer bill never covers the button below. */
+  bottom: 0;
+  right: -5%;
+  width: max(56%, 11rem);
+  transform: rotate(3deg);
+}
+
+.table .bill-paper {
+  padding: 0.9rem 0.9rem 1.4rem;
+  font-size: clamp(0.9rem, 3.7cqw, 1.2rem);
+}
+
+.table .sticker {
+  bottom: 0;
+  left: -4%;
+  width: 46%;
+  height: auto;
+  transform: rotate(-3deg);
+}
+
+/* A white edge all around, like a cut-out sticker. */
+.sticker {
+  filter: drop-shadow(3px 0 0 white) drop-shadow(-3px 0 0 white)
+    drop-shadow(0 3px 0 white) drop-shadow(0 -3px 0 white)
+    drop-shadow(0 5px 7px rgb(46 35 27 / 30%));
+}
+
+/* Parts used on both Explore and the cafe page */
+.cafe-photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.no-photo {
   display: grid;
-  align-content: start;
+  align-content: center;
   justify-items: center;
   gap: 1rem;
-  padding: 1.5rem var(--side-space) 2.5rem;
-  background: var(--coffee);
-  color: var(--paper);
+  background: var(--oat);
+}
+
+.no-photo img {
+  width: min(75%, 24rem);
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.place svg {
+  flex: none;
+  fill: var(--cherry);
+}
+
+/* The shadow is on the outside, because the cut edge would cut it off too. */
+.bill {
+  filter: drop-shadow(0 4px 8px rgb(46 35 27 / 28%));
+}
+
+.bill-paper {
+  padding: 1.25rem 1.1rem 1.75rem;
+  background: var(--milk);
+  font-family: "Special Elite", "Courier New", monospace;
+  line-height: 1.25;
+  /* Cuts small teeth into the bottom, like a real bill. */
+  mask: conic-gradient(
+      from -45deg at bottom,
+      transparent,
+      black 1deg 89deg,
+      transparent 90deg
+    )
+    50% / 12px 100%;
+}
+
+.bill ul {
+  margin: 0.6rem 0;
+  padding: 0.6rem 0;
+  border-block: 2px dashed var(--roast);
+  list-style: none;
+}
+
+.bill li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+}
+
+/* A long cafe name pushes its price to the next line, still on the right. */
+.bill li span {
+  margin-left: auto;
+}
+
+.bill li + li {
+  margin-top: 0.3rem;
+}
+
+/* Explore: the deck of cards, lying on a map */
+#root:has(.explore) {
+  background: url("./drawings/streets.svg") center / cover;
+}
+
+.explore {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem var(--side-space) 1.25rem;
   /* A card swiped to the right must not make the page scroll sideways. */
   overflow-x: clip;
 }
 
 .deck {
   display: grid;
-  width: min(74vw, 21rem, 44svh);
-  margin: 1rem 0 1.25rem;
+  /* The card also has to fit the height, so the buttons stay on screen. */
+  width: min(76vw, 24rem, max(13rem, 75svh - 21rem));
+  margin: 0.75rem 0 1.25rem;
   padding: 0;
   list-style: none;
 }
@@ -266,17 +434,43 @@ button:focus-visible {
   animation: none;
 }
 
-.deck-card a {
+.cafe-card {
   display: block;
+  position: relative;
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.1rem;
+  border-radius: 1.75rem;
+  background: var(--milk);
+  box-shadow: var(--card-shadow);
   text-decoration: none;
 }
 
-.deck-card a:focus-visible {
-  outline-color: var(--paper);
+.cafe-card .cafe-photo {
+  aspect-ratio: 3 / 4;
+  border-radius: 1.15rem;
 }
 
-.deck-card .polaroid-caption {
+.price-tag {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  padding: 0.15rem 0.9rem;
+  border-radius: 2rem;
+  background: var(--milk);
+  font-weight: 700;
+}
+
+.cafe-name {
+  padding: 0.9rem 0.5rem 0.4rem;
+  font-family: "Abhaya Libre", Georgia, serif;
   font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.cafe-card .place {
+  padding: 0 0.5rem;
 }
 
 .deck-card[data-depth="0"] {
@@ -347,123 +541,155 @@ button:focus-visible {
   }
 }
 
-.counter {
-  font-family: "Special Elite", "Courier New", monospace;
+.arrow {
+  width: 2.2rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quiet-button .arrow {
+  transform: scaleX(-1);
+}
+
+.swipe-hint {
+  font-family: Caveat, cursive;
+  font-size: 1.8rem;
+  line-height: 1;
 }
 
 .deck-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.deck-buttons button {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  width: min(100%, 24rem);
+  place-items: center;
+  width: 3.75rem;
+  height: 3.25rem;
+  padding: 0;
 }
 
-.explore .quiet-button {
-  border-color: var(--paper);
+.counter {
+  min-width: 4.5rem;
+  font-family: "Special Elite", "Courier New", monospace;
+  text-align: center;
 }
 
-.explore button:focus-visible {
-  outline-color: var(--paper);
+/* Only where there is room beside the deck. */
+.explore-doodle {
+  display: none;
 }
 
-/* One cafe */
-.cafe-top {
-  padding: 1rem var(--side-space) 3rem;
-  background: var(--biscuit);
+/* One cafe: a big photo with a card floating on it */
+.cafe-page {
+  position: relative;
+  padding-bottom: 0.75rem;
 }
 
-.cafe-top-inside,
-.cafe-details {
-  display: grid;
-  gap: 1.75rem;
-  max-width: 62rem;
-  margin: 0 auto;
+.cafe-page > .cafe-photo {
+  height: 52svh;
+}
+
+/* Keeps the drawing between the back button and the card below. */
+.cafe-page > .no-photo {
+  padding: 4.5rem 0 5.5rem;
+}
+
+.cafe-page > .no-photo img {
+  width: min(60%, 24rem, 30svh);
 }
 
 .back {
-  justify-self: start;
-  padding: 0.6rem 0;
-  font-weight: 700;
-  text-underline-offset: 0.2em;
-}
-
-.cafe-top .polaroid {
-  width: min(78%, 20rem);
-  transform: rotate(-2.5deg);
-}
-
-/* The strip of tape. Biscuit tape would disappear on a Biscuit page. */
-.cafe-top .polaroid::before {
-  content: "";
   position: absolute;
-  top: -0.9rem;
-  left: 34%;
-  width: 6.5rem;
-  height: 1.8rem;
-  background: var(--coffee);
-  opacity: 0.85;
-  transform: rotate(-3deg);
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  background: var(--milk);
+  color: var(--roast);
 }
 
-.cafe-top h1 {
-  margin-bottom: 1rem;
+/* Inside the button, so it shows on any photo. */
+.back:focus-visible {
+  outline-offset: -7px;
 }
 
-.cafe-top p {
-  max-width: 34rem;
+.cafe-sheet {
+  position: relative;
+  margin: -5rem 0.75rem 0;
+  padding: 1.75rem 1.4rem;
+  border-radius: 1.75rem;
+  background: var(--milk);
+  box-shadow: var(--card-shadow);
 }
 
-.cafe-details {
-  /* The padding is inside, so add it to line up with the part above. */
-  max-width: calc(62rem + 2 * var(--side-space));
-  padding: 3rem var(--side-space) 5rem;
-  width: 100%;
-}
-
-.cafe-details h2 {
+.cafe-sheet h1 {
   margin-bottom: 0.75rem;
-}
-
-.sticky-note {
-  align-self: start;
-  width: 13rem;
-  padding: 1.5rem 1.25rem 2.5rem;
-  background: var(--biscuit);
-  box-shadow: 0 2px 4px rgb(59 33 26 / 30%);
-  font-family: Caveat, cursive;
-  font-size: 1.9rem;
-  line-height: 1.1;
-  text-wrap: balance;
 }
 
 .moods {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0 0 2rem;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .moods li {
-  padding: 0.2rem 0.9rem;
-  background: var(--biscuit);
+  padding: 0.25rem 1.1rem;
+  border-radius: 2rem;
+  background: var(--oat);
+  font-weight: 700;
 }
 
 .moods li::first-letter {
   text-transform: uppercase;
 }
 
+/* A speech bubble, as if I'm telling a friend. */
+.my-note {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1.5rem;
+  background: var(--oat);
+  font-family: Caveat, cursive;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.my-note::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 2rem;
+  width: 1.6rem;
+  height: 1.1rem;
+  background: var(--oat);
+  clip-path: polygon(0 0, 100% 0, 10% 100%);
+}
+
 .facts {
-  max-width: 26rem;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.4rem 1.75rem;
+  margin: 1.8rem 0 0;
+}
+
+.cafe-sheet .bill {
+  width: min(100%, 17rem);
+  margin: 1.75rem auto 0;
+  transform: rotate(-1.5deg);
 }
 
 .facts div {
   display: flex;
   justify-content: space-between;
-  padding: 0.5rem 0;
-  border-bottom: 2px dashed var(--biscuit);
 }
 
 .facts dd {
@@ -472,48 +698,162 @@ button:focus-visible {
 }
 
 @media (min-width: 48rem) {
-  .landing {
-    grid-template-columns: 1.4fr 1fr;
+  /* The same pile as on a phone, only bigger. */
+  .table {
+    width: min(100%, 38rem, 46svh);
+  }
+
+  .cafe-page {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
     align-items: center;
-    column-gap: 3rem;
+    padding: 0;
   }
 
-  /* Small enough to keep "Sri Lanka" on one line beside the drawing. */
-  .landing h1 {
-    align-self: end;
-    font-size: clamp(4rem, 8.6vw, 6.5rem);
-  }
-
-  .landing img {
-    grid-area: 1 / 2 / 3 / 3;
-    width: 100%;
-  }
-
-  .landing .button {
+  /* The photo stays in view while a long card scrolls. */
+  .cafe-page > .cafe-photo {
+    position: sticky;
+    top: 0;
     align-self: start;
+    height: 100svh;
   }
 
-  .cafe-top-inside {
-    grid-template-columns: 20rem 1fr;
-    column-gap: 4.5rem;
-    align-items: center;
+  .cafe-page > .no-photo {
+    padding: 0 7rem 0 0;
   }
 
-  .back {
-    grid-column: 1 / -1;
+  .cafe-page > .no-photo img {
+    width: min(75%, 24rem);
   }
 
-  .cafe-top .polaroid {
+  .cafe-sheet {
+    max-width: 38rem;
+    margin: 2rem 2.5rem 2rem -7rem;
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 38rem) {
+  .explore-doodle {
+    display: block;
+    position: absolute;
+    bottom: 5%;
+    left: 6%;
+    width: min(21vw, 19rem);
+  }
+
+  .explore-doodle img {
+    display: block;
     width: 100%;
   }
 
-  .cafe-details {
-    grid-template-columns: 20rem 1fr;
-    column-gap: 4.5rem;
+  .explore-doodle p {
+    position: relative;
+    width: max-content;
+    margin: 0 0 1.4rem 8%;
+    padding: 0.8rem 1.3rem;
+    border-radius: 1.5rem;
+    background: var(--milk);
+    font-family: Caveat, cursive;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    line-height: 1;
+  }
+
+  .explore-doodle p::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 1.6rem;
+    width: 1.5rem;
+    height: 1.1rem;
+    background: var(--milk);
+    clip-path: polygon(0 0, 100% 0, 10% 100%);
+  }
+}
+
+@media (min-width: 60rem) and (min-aspect-ratio: 5 / 4) {
+  /* The whole screen is the table, with the title in the middle. */
+  .landing {
+    --size: min(1vw, 1.7svh);
+
+    position: relative;
+    align-content: center;
+    justify-items: center;
+    max-width: none;
+    text-align: center;
+    overflow: clip;
+  }
+
+  .landing h1 {
+    max-width: 5em;
+    font-size: calc(10 * var(--size));
+  }
+
+  .landing-title p {
+    font-size: max(1.8rem, calc(3.4 * var(--size)));
+  }
+
+  .landing-title,
+  .landing .button {
+    z-index: 1;
+  }
+
+  .table {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .corner {
+    top: 6%;
+    left: 2%;
+    width: calc(20 * var(--size));
+  }
+
+  .window {
+    --tilt: 4deg;
+
+    top: -4%;
+    left: 25%;
+    width: calc(18 * var(--size));
+  }
+
+  .latte {
+    top: auto;
+    bottom: -5%;
+    left: 6%;
+    width: calc(19 * var(--size));
+  }
+
+  .breakfast {
+    top: 5%;
+    right: 2%;
+    width: calc(20 * var(--size));
+  }
+
+  .table .bill {
+    right: 3%;
+    bottom: 2%;
+    width: max(14rem, calc(21 * var(--size)));
+    text-align: left;
+    transform: rotate(-3deg);
+  }
+
+  .table .bill-paper {
+    font-size: max(0.95rem, calc(1.4 * var(--size)));
+  }
+
+  .table .sticker {
+    right: 23%;
+    bottom: 3%;
+    left: auto;
+    width: calc(18 * var(--size));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .picture,
   .deck-card {
     transition: none;
   }

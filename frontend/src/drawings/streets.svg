@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- An imaginary town, only for decoration. It isn't a real map. -->
+  <rect width="1440" height="900" fill="#E2D9C9"/>
+  <g fill="#D9CEBB">
+    <path d="M150 190h70v50h-70zM250 200h46v80h-46zM90 420h90v46H90zM330 470h60v70h-60zM420 130h80v54h-80zM60 640h56v80H60zM470 760h90v50h-90zM940 120h70v66h-70zM1080 420h60v90h-60zM1250 330h90v56h-90zM1270 560h60v80h-60zM960 730h80v60h-80zM1120 760h50v70h-50zM1330 120h56v80h-56zM350 300h70v44h-70zM1010 600h54v54h-54z"/>
+  </g>
+  <g stroke="#EFE8DC">
+    <path stroke-width="30" d="M-20 340C200 300 420 400 720 380S1240 250 1460 290"/>
+    <path stroke-width="30" d="M560-20C590 220 540 480 610 920"/>
+    <path stroke-width="22" d="M-20 590C260 560 480 690 760 660s420-60 700-10"/>
+    <path stroke-width="22" d="M1060-20C1030 200 1110 420 1070 920"/>
+    <path stroke-width="16" d="M230-20C210 180 260 420 220 920M-20 120C260 90 520 140 820 90s420 10 640-20M-20 800C300 770 620 850 900 820s360-60 560-30"/>
+    <path stroke-width="12" d="M390 0C400 160 370 270 400 370M820 100C850 260 820 460 860 650M1230 270C1210 420 1250 560 1220 640M330 610C340 700 320 780 340 910M1240 0C1260 90 1230 180 1250 270"/>
+  </g>
+  <path stroke="#2E231B" stroke-width="5" stroke-dasharray="3 17" d="M330 690C440 640 430 520 560 500S820 560 940 480s60-190 226-210"/>
+  <path fill="#B3261E" d="M1166 176a42 42 0 0 0-42 42c0 28 42 62 42 62s42-34 42-62a42 42 0 0 0-42-42Zm0 58a16 16 0 1 1 0-32 16 16 0 0 1 0 32Z"/>
+</svg>

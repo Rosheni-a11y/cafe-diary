@@ -9,36 +9,36 @@ Take the mood only. Do not copy its logo, name, photos, drawings, text or exact 
 ## Colours
 | Name | Code | Use |
 |---|---|---|
-| Paper (cream) | #F6ECDF | Page and header background, text on Coffee and Espresso |
-| Espresso Brown | #3B211A | Text, main buttons |
-| Coffee Brown | #80513A | Section background, handwritten accents, outlines, stars |
-| Biscuit | #D8B28F | Section background, tape, stamps, tags |
+| Oat (grey-beige) | #E2D9C9 | Page background, mood tags |
+| Milk (off-white) | #F6F3EE | Cards, second buttons, text on Roast |
+| Roast (very dark brown) | #2E231B | Text, main buttons |
+| Cherry (red) | #B3261E | Small things only: map pins, one hand-drawn line |
 
-Only these four colours (photos are the exception). No red, pink or green.
-Text: Espresso on Paper or Biscuit. Paper on Coffee or Espresso.
-Coffee text only on Paper. Never Coffee text on Biscuit.
-Main button: Paper text on Espresso.
+Only these four colours (photos and the coffee in my drawing are the exception). The photos bring the colour.
+Text: Roast on Oat or Milk. Milk on Roast. No Cherry text.
+Main button: Milk text on Roast.
 
 ## Fonts (Google Fonts)
 - Headings: Abhaya Libre ExtraBold (made in Sri Lanka by Mooniak)
-- Handwritten captions and notes: Caveat (short lines only)
-- Small labels: Special Elite (typewriter, never for long text)
+- Handwritten words and my note about a cafe: Caveat, large enough to read easily
+- Small labels and the bill: Special Elite (typewriter, never for long text)
 - Body: Alegreya Sans, at least 16px
 
 ## Signature pieces
-- Polaroid photos with a handwritten caption, slightly tilted (1 to 4 degrees)
-- Strips of washi tape holding photos
-- Sticky notes for opening hours and reviews
-- Big serif headings mixed with one handwritten word
-- Paper header and landing page; Biscuit and Coffee for section backgrounds
+- Rounded photo cards with the cafe name and area, slightly tilted in the deck (1 to 4 degrees)
+- A big cafe photo with a rounded card floating on it
+- Drawings with a white edge, like cut-out stickers
+- A red map pin next to the area
+- Big serif headings with a handwritten line
+- One Oat background on every page, with no coloured blocks behind sections
 - A few doodles of my own, drawn on paper and scanned
 - Any drawing uses the colours above
 
 ## Screens
-1. Landing: title, my coffee drawing and one "Explore" button
-2. Explore: polaroids stacked like a deck of cards. Only the top one is readable, with the cafe photo and name. "Next cafe" or swipe sends it to the back, "Previous" brings it back, counter "1 of 2". Tapping it opens the cafe
-3. Cafe details (own link, e.g. /cafes/neko-and-kopi, works after refresh): photo pile, all cafe details, sticky note for hours and price, study score, reviews, review form, back button to the same card
-4. Map: cafe pins in Espresso, tapping a pin opens a small polaroid
+1. Landing: the name "The Corner Seat", with "My Sri Lanka cafe diary" handwritten below. The whole screen is a cafe table, with coffee pictures scattered around the title, a cafe bill with "My usual order" and the number of cafes (no cafe names or cafe photos here), and my drawing of a cat in the corner seat. One "Explore" button
+2. Explore: a pretend town map behind everything, the site name big at the top left (it links to the start page), and in the middle photo cards stacked like a deck of cards. Only the top one is readable, with the cafe photo, name, area and a price tag. Swipe or the right arrow button sends it to the back, the left arrow button brings it back, counter "1 of 2", and a handwritten line "Swipe the polaroids". My drawing asks "Where shall we sit today?" on laptops. Tapping it opens the cafe
+3. Cafe details (own link, e.g. /cafes/neko-and-kopi, works after refresh): big photo (my drawing if there is none), a card with all cafe details, my note in a speech bubble and the price as a small bill, study score, reviews, review form, back button to the same card
+4. Map: cafe pins in Cherry, tapping a pin opens a small photo card
 5. Passport: scrapbook page with stamps, dates and my notes
 
 Phone navigation: bottom bar with Explore, Map, Passport (icon and word).
