@@ -16,6 +16,8 @@ pylock.toml
 
 
 
-# Photos I don't have permission to publish yet: they show on my laptop only.
+# Original photos. The website uses the smaller copies in frontend/src/photos.
 cafe-diary-photos/
-frontend/src/photos/
+
+# Pictures I may not publish: they show on my laptop only.
+frontend/src/cover/laptop-only/

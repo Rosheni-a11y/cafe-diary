@@ -1,5 +1,5 @@
 // Finds the photos that exist when the site is built. A missing photo is fine:
-// the polaroid then says "Photo coming soon".
+// the page then says "Photo coming soon".
 const files = import.meta.glob("./photos/*.webp", {
   eager: true,
   import: "default",

@@ -70,13 +70,31 @@ afterEach(() => {
 test("the landing page leads to the deck of cafes", async () => {
   openPage("/");
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-    "My Sri Lanka Cafe Diary",
+    "The Corner Seat",
   );
+  expect(document.title).toBe("The Corner Seat | My Sri Lanka Cafe Diary");
 
   follow("Explore");
 
   expect(await screen.findByRole("heading", { name: "Explore" })).toBeTruthy();
   expect(counter()).toBe("1 of 2: Test & Cafe");
+});
+
+test("the bill on the landing page counts the cafes", async () => {
+  openPage("/");
+
+  expect(await screen.findByText("Cafes so far: 2")).toBeTruthy();
+  expect(screen.getByRole("list", { name: "My usual order" })).toBeTruthy();
+  expect(screen.queryByText(/Cafe Two/)).toBeNull();
+});
+
+test("the landing page works without the count if the cafes don't load", async () => {
+  fetch.mockImplementation(async () => answer({}, 500));
+  openPage("/");
+  await act(async () => {});
+
+  expect(screen.queryByText(/Cafes so far/)).toBeNull();
+  expect(screen.getByRole("link", { name: "Explore" })).toBeTruthy();
 });
 
 test("Next cafe and Previous move through the deck and go round", async () => {
@@ -135,6 +153,18 @@ test("the keyboard still opens a cafe after a drag", async () => {
   expect(window.location.pathname).toBe("/cafes/test-and-cafe");
 });
 
+test("the cards show the price, or say that it is unknown", async () => {
+  fetch.mockImplementation(async () =>
+    answer([cafe, { ...cafe, id: 2, name: "Cafe Two", price_lkr: null }]),
+  );
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  const [first, second] = screen.getAllByRole("listitem");
+  expect(within(first).getByText(/LKR 1,500/)).toBeTruthy();
+  expect(within(second).getByText("Price unknown")).toBeTruthy();
+});
+
 test("only the top card can be used", async () => {
   openPage("/explore");
   await screen.findByRole("heading", { name: "Explore" });
@@ -190,12 +220,18 @@ test("a cafe's own link shows all its details", async () => {
   openPage("/cafes/test-and-cafe");
   await screen.findByRole("heading", { name: "Test & Cafe" });
 
-  expect(document.title).toBe("Test & Cafe | My Sri Lanka Cafe Diary");
+  expect(document.title).toBe("Test & Cafe | The Corner Seat");
   expect(screen.getByText("Test Road")).toBeTruthy();
-  expect(screen.getByText("Around LKR 1,500 per person")).toBeTruthy();
   expect(screen.getByText("Nice corner seat")).toBeTruthy();
-  const moods = within(screen.getByRole("list")).getAllByRole("listitem");
-  expect(moods.map((mood) => mood.textContent)).toEqual(["study", "chill"]);
+  const linesOf = (name) =>
+    within(screen.getByRole("list", { name }))
+      .getAllByRole("listitem")
+      .map((line) => line.textContent);
+  expect(linesOf("Good for")).toEqual(["study", "chill"]);
+  expect(linesOf("Around how much?")).toEqual([
+    "1 person LKR 1,500",
+    "2 people LKR 3,000",
+  ]);
   const fact = (label) => screen.getByText(label).nextSibling.textContent;
   expect(fact("WiFi")).toBe("Yes");
   expect(fact("Plugs")).toBe("No");

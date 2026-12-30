@@ -1,11 +1,14 @@
 import { useState } from "react";
 
+import CafePhoto from "./CafePhoto.jsx";
+import cupSeat from "./drawings/cup-seat.svg";
 import { findPhoto } from "./photos.js";
-import Polaroid from "./Polaroid.jsx";
+import Place from "./Place.jsx";
+import { priceText } from "./priceText.js";
 import { goTo, Link } from "./router.jsx";
 import { useSwipe } from "./useSwipe.js";
 
-/** A deck of polaroids. The address remembers which one is on top. */
+/** A deck of photo cards. The address remembers which one is on top. */
 export default function ExplorePage({ cafes, topSlug }) {
   const [lastMove, setLastMove] = useState(null);
 
@@ -51,7 +54,12 @@ export default function ExplorePage({ cafes, topSlug }) {
 
   return (
     <div className="explore">
-      <h1>Explore</h1>
+      {/* The deck says enough. Screen readers still get the title. */}
+      <h1 className="only-for-screen-readers">Explore</h1>
+      <div className="explore-doodle">
+        <p>Where shall we sit today?</p>
+        <img src={cupSeat} alt="" className="sticker" />
+      </div>
       <ul className="deck">
         {cafes.map((cafe, position) => {
           const depth = (position - top + total) % total;
@@ -67,27 +75,56 @@ export default function ExplorePage({ cafes, topSlug }) {
               // Cards below the top one can't be read, clicked or tabbed to.
               inert={depth > 0}
             >
-              <Link to={`/cafes/${cafe.slug}`}>
-                <Polaroid photo={findPhoto(cafe.slug)} caption={cafe.name} />
+              <Link to={`/cafes/${cafe.slug}`} className="cafe-card">
+                <CafePhoto photo={findPhoto(cafe.slug)} />
+                <p className="cafe-name">{cafe.name}</p>
+                <Place area={cafe.area} />
+                <p className="price-tag">
+                  {priceText(cafe.price_lkr)}
+                  {cafe.price_lkr !== null && (
+                    <span className="only-for-screen-readers"> per person</span>
+                  )}
+                </p>
               </Link>
             </li>
           );
         })}
       </ul>
-      <p className="counter" role="status">
-        {top + 1} of {total}
-        <span className="only-for-screen-readers">: {cafes[top].name}</span>
-      </p>
-      {canSwipe && (
-        <div className="deck-buttons">
-          <button type="button" className="quiet-button" onClick={showPrevious}>
-            Previous
+      {canSwipe && <p className="swipe-hint">Swipe the polaroids</p>}
+      <div className="deck-buttons">
+        {canSwipe && (
+          <button
+            type="button"
+            className="quiet-button"
+            aria-label="Previous"
+            onClick={showPrevious}
+          >
+            <Arrow />
           </button>
-          <button type="button" onClick={() => sendToBack()}>
-            Next cafe
+        )}
+        <p className="counter" role="status">
+          {top + 1} of {total}
+          <span className="only-for-screen-readers">: {cafes[top].name}</span>
+        </p>
+        {canSwipe && (
+          <button
+            type="button"
+            aria-label="Next cafe"
+            onClick={() => sendToBack()}
+          >
+            <Arrow />
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
+  );
+}
+
+/** A hand-drawn arrow. It points right; CSS turns the first one around. */
+function Arrow() {
+  return (
+    <svg className="arrow" viewBox="0 0 44 24" aria-hidden="true">
+      <path d="M3 14C14 9 27 9 40 12M30 4c3 4 6 6 10 8-5 2-8 5-10 9" />
+    </svg>
   );
 }

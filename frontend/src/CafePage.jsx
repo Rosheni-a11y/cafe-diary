@@ -1,6 +1,8 @@
+import Bill from "./Bill.jsx";
+import CafePhoto from "./CafePhoto.jsx";
 import { findPhoto } from "./photos.js";
-import Polaroid from "./Polaroid.jsx";
-import { priceText } from "./priceText.js";
+import Place from "./Place.jsx";
+import { rupees } from "./priceText.js";
 import { Link } from "./router.jsx";
 
 const FACTS = [
@@ -16,44 +18,42 @@ function yesNoText(value) {
   return value ? "Yes" : "No";
 }
 
+function billLines(price) {
+  if (price === null) return [{ item: "Price unknown" }];
+  return [
+    { item: "1 person", price: rupees(price) },
+    { item: "2 people", price: rupees(price * 2) },
+  ];
+}
+
 export default function CafePage({ cafe }) {
   return (
-    <article>
-      <div className="cafe-top">
-        <div className="cafe-top-inside">
-          <Link to={`/explore?cafe=${cafe.slug}`} className="back">
-            Back to the cafes
-          </Link>
-          <Polaroid photo={findPhoto(cafe.slug)} caption={cafe.area} />
-          <div>
-            <h1>{cafe.name}</h1>
-            {cafe.my_note && <p>{cafe.my_note}</p>}
-          </div>
-        </div>
-      </div>
-      <div className="cafe-details">
-        <p className="sticky-note">{priceText(cafe.price_lkr)}</p>
-        <div>
-          {cafe.moods.length > 0 && (
-            <>
-              <h2>Good for</h2>
-              <ul className="moods">
-                {cafe.moods.map((mood) => (
-                  <li key={mood}>{mood}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          <h2>What’s there</h2>
-          <dl className="facts">
-            {FACTS.map(([field, label]) => (
-              <div key={field}>
-                <dt>{label}</dt>
-                <dd>{yesNoText(cafe[field])}</dd>
-              </div>
+    <article className="cafe-page">
+      <Link to={`/explore?cafe=${cafe.slug}`} className="button back">
+        Back to the cafes
+      </Link>
+      <CafePhoto photo={findPhoto(cafe.slug)} />
+      <div className="cafe-sheet">
+        <h1>{cafe.name}</h1>
+        <Place area={cafe.area} />
+        {cafe.moods.length > 0 && (
+          <ul className="moods" aria-label="Good for">
+            {cafe.moods.map((mood) => (
+              <li key={mood}>{mood}</li>
             ))}
-          </dl>
-        </div>
+          </ul>
+        )}
+        {cafe.my_note && <p className="my-note">{cafe.my_note}</p>}
+        <h2 className="only-for-screen-readers">What’s there</h2>
+        <dl className="facts">
+          {FACTS.map(([field, label]) => (
+            <div key={field}>
+              <dt>{label}</dt>
+              <dd>{yesNoText(cafe[field])}</dd>
+            </div>
+          ))}
+        </dl>
+        <Bill title="Around how much?" lines={billLines(cafe.price_lkr)} />
       </div>
     </article>
   );

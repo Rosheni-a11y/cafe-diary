@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { annotate } from "rough-notation";
 
-const COFFEE = "#80513a";
+const CHERRY = "#b3261e";
 
 /** Underlines its text as if with a pen. Only decoration. */
 export default function HandUnderline({ children }) {
@@ -17,7 +17,7 @@ export default function HandUnderline({ children }) {
       if (removed) return;
       line = annotate(textRef.current, {
         type: "underline",
-        color: COFFEE,
+        color: CHERRY,
         strokeWidth: 3,
         padding: 0,
         animate: false,
@@ -33,7 +33,7 @@ export default function HandUnderline({ children }) {
   }, []);
 
   return (
-    <span ref={textRef} className="handwritten">
+    <span ref={textRef} className="hand-underlined">
       {children}
     </span>
   );

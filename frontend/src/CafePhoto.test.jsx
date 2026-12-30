@@ -2,11 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 
 import { findPhoto } from "./photos.js";
-import Polaroid from "./Polaroid.jsx";
+import CafePhoto from "./CafePhoto.jsx";
 
 test("shows the photo with its description", () => {
   render(
-    <Polaroid photo={{ url: "/cat.webp", description: "A sleepy cat" }} />,
+    <CafePhoto photo={{ url: "/cat.webp", description: "A sleepy cat" }} />,
   );
 
   const photo = screen.getByRole("img", { name: "A sleepy cat" });
@@ -15,7 +15,7 @@ test("shows the photo with its description", () => {
 });
 
 test("says so when there is no photo yet", () => {
-  render(<Polaroid photo={findPhoto("a-cafe-without-photos")} />);
+  render(<CafePhoto photo={findPhoto("a-cafe-without-photos")} />);
 
   expect(screen.getByText("Photo coming soon")).toBeTruthy();
   expect(screen.queryByRole("img")).toBeNull();

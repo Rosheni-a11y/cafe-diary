@@ -1,4 +1,7 @@
+export function rupees(amount) {
+  return `LKR ${amount.toLocaleString("en-US")}`;
+}
+
 export function priceText(price) {
-  if (price === null) return "Price unknown";
-  return `Around LKR ${price.toLocaleString("en-US")} per person`;
+  return price === null ? "Price unknown" : rupees(price);
 }
