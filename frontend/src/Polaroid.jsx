@@ -1,7 +1,15 @@
-export default function Polaroid({ caption, children }) {
+export default function Polaroid({ photo, caption, children }) {
   return (
     <div className="polaroid">
-      <div className="polaroid-photo">Photo coming soon</div>
+      {photo ? (
+        <img
+          className="polaroid-photo"
+          src={photo.url}
+          alt={photo.description}
+        />
+      ) : (
+        <div className="polaroid-photo">Photo coming soon</div>
+      )}
       {caption && <p className="polaroid-caption">{caption}</p>}
       {children}
     </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { findPhoto } from "./photos.js";
 import Polaroid from "./Polaroid.jsx";
 import { goTo, Link } from "./router.jsx";
 
@@ -46,7 +47,7 @@ export default function ExplorePage({ cafes, topSlug }) {
               inert={depth > 0}
             >
               <Link to={`/cafes/${cafe.slug}`}>
-                <Polaroid caption={cafe.name}>
+                <Polaroid photo={findPhoto(cafe.slug)} caption={cafe.name}>
                   <span className="open-hint">Open this cafe</span>
                 </Polaroid>
               </Link>
