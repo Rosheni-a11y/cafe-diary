@@ -30,24 +30,25 @@ Main button: Paper text on Espresso.
 - Strips of washi tape holding photos
 - Sticky notes for opening hours and reviews
 - Big serif headings mixed with one handwritten word
-- Paper header, then cafe sections alternate: Biscuit, Coffee
+- Paper header and landing page; Biscuit and Coffee for section backgrounds
 - A few doodles of my own, drawn on paper and scanned
 - Any drawing uses the colours above
 
 ## Screens
-1. Home: handwritten hello, big heading, mood stickers, one polaroid cafe card, skip and save buttons
-2. Map: cafe pins in Espresso, tapping a pin opens a small polaroid
-3. Passport: scrapbook page with stamps, dates and my notes
-4. Cafe details: photo pile, sticky note for hours and price, study score, reviews, review form
+1. Landing: title, my coffee drawing and one "Explore" button
+2. Explore: polaroids stacked like a deck of cards. Only the top one is readable, with the cafe photo and name. "Next cafe" or swipe sends it to the back, "Previous" brings it back, counter "1 of 2". Tapping it opens the cafe
+3. Cafe details (own link, e.g. /cafes/neko-and-kopi, works after refresh): photo pile, all cafe details, sticky note for hours and price, study score, reviews, review form, back button to the same card
+4. Map: cafe pins in Espresso, tapping a pin opens a small polaroid
+5. Passport: scrapbook page with stamps, dates and my notes
 
-Phone navigation: bottom bar with Home, Map, Passport (icon and word).
+Phone navigation: bottom bar with Explore, Map, Passport (icon and word).
 
 ## Make it feel human, not AI-made
 - Use my real photos and my own words ("the corner seat with the plug"), never filler text
 - Lay things out a little unevenly; no rows of three identical cards
 - No purple or blue gradients, glass effects, glowing blobs or emoji used as icons
 - No slogans like "Discover your perfect cafe experience"
-- One or two small animations only (card swipe, stamp press)
+- One or two small animations only (card deck switch, stamp press)
 - Leave out any section that has nothing real to say
 
 ## Easy to use

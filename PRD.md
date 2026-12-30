@@ -9,8 +9,12 @@ I forget which cafes I like, and I can't quickly pick one for my mood and budget
 Version 1: me and visitors. Visitors can look and add reviews. They cannot change the cafe list.
 
 ## Version 1 features (done when...)
-1. Cafe cards: every cafe in the database shows with name, area, price and my note.
-2. Swipe: right saves to favourites, left skips. Buttons do the same.
+1. Landing and Explore: the landing page has one "Explore" button. It opens a deck of polaroids with every cafe in the database. The top card shows the cafe photo and name.
+    - "Next cafe" or a swipe sends the top card to the back. "Previous" brings it back.
+    - A counter shows my place, like "1 of 2".
+2. Cafe details: tapping the top card opens that cafe's own page, with name, area, price, my note and all other details.
+    - Each cafe has its own link (like /cafes/neko-and-kopi) that still works after a refresh.
+    - The back button returns to the same card.
 3. Mood filter: study, chill, date, friends.
 4. Budget filter: shows only cafes at or under my LKR amount.
 5. Study score: one point each for WiFi, plugs, quiet, AC. Unknown counts as 0 and shows as "unknown".
@@ -24,13 +28,13 @@ Version 1: me and visitors. Visitors can look and add reviews. They cannot chang
     - No emails or phone numbers are asked for.
     - I approve or delete reviews in the Cloudflare D1 dashboard.
 
-Favourites, stamps and visit notes are saved in the browser (localStorage).
+Stamps and visit notes are saved in the browser (localStorage).
 
 ## Not in version 1
 Login, user accounts, adding cafes from the website, AI search.
 
 ## Later
-Login, saving stamps in the database, AI search ("quiet cafe to finish my assignment").
+Favourites, login, saving stamps in the database, AI search ("quiet cafe to finish my assignment").
 
 ## Tech stack
 - Frontend: React + Vite, Leaflet
@@ -52,7 +56,7 @@ id, cafe_id, nickname, stars, comment, approved (0 by default), created_at
 
 ## Quality (industry practice, kept small)
 - Git flow: one branch per step, then a pull request into main. Never commit straight to main after step 1.
-- Tests: pytest (backend rules), Vitest (frontend logic), Playwright (main user journeys: see cafes, filter, send a review).
+- Tests: pytest (backend rules), Vitest (frontend logic), Playwright (main user journeys: explore and open a cafe, filter, send a review).
 - CI (GitHub Actions, every pull request): lint, tests, build. Merge only when green.
 - CD (every merge to main): apply D1 migrations, deploy to Cloudflare, check GET /api/health.
 - Database changes only through migration files.
@@ -68,7 +72,7 @@ id, cafe_id, nickname, stars, comment, approved (0 by default), created_at
 3. cafes table (migration) and my data
 4. GET /api/cafes, with tests
 5. Cards in React, with tests
-6. Swipe and favourites
+6. Landing page, Explore deck and cafe details pages, with tests
 7. Filters, study score, surprise me, with tests
 8. Map
 9. Cafe passport
