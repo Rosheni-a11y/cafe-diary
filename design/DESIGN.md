@@ -9,27 +9,30 @@ Take the mood only. Do not copy its logo, name, photos, drawings, text or exact 
 ## Colours
 | Name | Code | Use |
 |---|---|---|
-| Paper | #F6ECDF | Page background |
-| Espresso | #2A1813 | Text, main buttons, every other section background |
-| Coffee | #80513A | Secondary text, outlines |
-| Brick | #A8352A | Handwritten accents, stars |
-| Biscuit | #D8B28F | Tape, stamps, tags, small text on Espresso |
+| Paper (cream) | #F6ECDF | Page and header background, text on Coffee and Espresso |
+| Espresso Brown | #3B211A | Text, main buttons |
+| Coffee Brown | #80513A | Section background, handwritten accents, outlines, stars |
+| Biscuit | #D8B28F | Section background, tape, stamps, tags |
 
-Main button: Paper text on Espresso. Brick text only on Paper.
+Only these four colours (photos are the exception). No red, pink or green.
+Text: Espresso on Paper or Biscuit. Paper on Coffee or Espresso.
+Coffee text only on Paper. Never Coffee text on Biscuit.
+Main button: Paper text on Espresso.
 
 ## Fonts (Google Fonts)
-- Headings: Fraunces
+- Headings: Abhaya Libre ExtraBold (made in Sri Lanka by Mooniak)
 - Handwritten captions and notes: Caveat (short lines only)
 - Small labels: Special Elite (typewriter, never for long text)
-- Body: Inter, at least 16px
+- Body: Alegreya Sans, at least 16px
 
 ## Signature pieces
 - Polaroid photos with a handwritten caption, slightly tilted (1 to 4 degrees)
 - Strips of washi tape holding photos
 - Sticky notes for opening hours and reviews
 - Big serif headings mixed with one handwritten word
-- Sections alternate: paper, espresso
+- Paper header, then cafe sections alternate: Biscuit, Coffee
 - A few doodles of my own, drawn on paper and scanned
+- Any drawing uses the colours above
 
 ## Screens
 1. Home: handwritten hello, big heading, mood stickers, one polaroid cafe card, skip and save buttons
