@@ -20,6 +20,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
 
       - name: Install packages
         run: uv sync --locked --python 3.13
@@ -32,6 +35,13 @@ jobs:
 
       - name: Test
         run: uv run pytest
+
+      # The Worker also serves the website, so its files must exist first.
+      - name: Build the website
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
 
       - name: Build without deploying
         run: uv run pywrangler deploy --dry-run
