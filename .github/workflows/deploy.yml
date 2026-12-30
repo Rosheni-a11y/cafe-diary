@@ -25,6 +25,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
 
       - name: Install packages
         run: uv sync --locked --python 3.13
@@ -32,7 +35,14 @@ jobs:
       - name: Test
         run: uv run pytest
 
-        # Database first, so new code never runs before its tables exist.
+      # The Worker also serves the website, so its files must exist first.
+      - name: Build the website
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      # Database first, so new code never runs before its tables exist.
       - name: Update the live database
         run: |
           uv run python scripts/build_cafes_sql.py
@@ -54,3 +64,7 @@ jobs:
             --retry 5 --retry-delay 5 --retry-all-errors \
             https://cafe-diary-api.rosheni.workers.dev/api/health \
             | grep '"status":"ok"'
+          curl --fail --silent --show-error \
+            --retry 5 --retry-delay 5 --retry-all-errors \
+            https://cafe-diary-api.rosheni.workers.dev/ \
+            | grep "My Sri Lanka Cafe Diary"

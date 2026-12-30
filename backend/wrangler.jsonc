@@ -6,6 +6,8 @@
   "compatibility_flags": ["python_workers"],
   // Turn on Workers logs so we can see errors (PRD: monitoring).
   "observability": { "enabled": true },
+  // The website's built files. Every other address goes to the Python app.
+  "assets": { "directory": "../frontend/dist" },
   "d1_databases": [
     {
       "binding": "DB",
