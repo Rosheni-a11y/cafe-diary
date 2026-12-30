@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720" width="400" height="720" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The same imaginary town as streets.svg, for phones. It repeats downwards,
+       so the long roads leave the bottom where they enter the top. -->
+  <rect width="400" height="720" fill="#E2D9C9"/>
+  <path fill="#D9CEBB" d="M20 130h38v30H20zM6 300h28v46H6zM350 190h36v50h-36zM10 560h34v34H10zM340 420h44v34h-44zM150 672h42v30h-42zM120 84h50v22h-50z"/>
+  <g stroke="#EFE8DC">
+    <path stroke-width="20" d="M-10 200C120 170 260 230 410 160M80-10V0C80 160 44 240 50 380S80 580 80 720V730"/>
+    <path stroke-width="15" d="M-10 480C120 450 270 520 410 480M310-10V0C310 180 334 300 326 440S310 580 310 720V730"/>
+    <path stroke-width="10" d="M-10 80C130 50 280 100 410 60M-10 640C140 610 270 670 410 630M200 495C190 550 206 590 200 637"/>
+  </g>
+</svg>

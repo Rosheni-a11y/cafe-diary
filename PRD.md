@@ -12,6 +12,7 @@ Version 1: me and visitors. Visitors can look and add reviews. They cannot chang
 1. Landing and Explore: the landing page shows the name "The Corner Seat", coffee pictures, a small bill with "My usual order" and the number of cafes, and one "Explore" button. It opens a deck of photo cards with every cafe in the database. The top card shows the cafe photo and name.
     - "Next cafe" or a swipe sends the top card to the back. "Previous" brings it back.
     - A counter shows my place, like "1 of 2".
+    - On phones there is no deck. All cafe cards lie along a dotted path, and I scroll from one to the next.
 2. Cafe details: tapping the top card opens that cafe's own page, with name, area, price, my note and all other details.
     - Each cafe has its own link (like /cafes/neko-and-kopi) that still works after a refresh.
     - The back button returns to the same card.

@@ -168,18 +168,23 @@ button:focus-visible {
 
 /* Landing page: things lying on a cafe table */
 .landing {
+  /* Photos grow with the screen, but not too big on a tablet. */
+  --size: min(1vw, 8px);
+
   display: grid;
-  align-content: space-between;
-  gap: 1.5rem;
+  position: relative;
+  align-content: center;
+  justify-items: center;
+  gap: 1.1rem;
   width: 100%;
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 2.5rem var(--side-space) 2rem;
-  overflow-x: clip;
+  /* Room for the photos above the title, and the bill and cat below it. */
+  padding: calc(54 * var(--size)) var(--side-space) 15.75rem;
+  text-align: center;
+  overflow: clip;
 }
 
 .landing h1 {
-  font-size: clamp(3.4rem, 18.5vw, 7.5rem);
+  font-size: clamp(3rem, 16.5vw, 7.5rem);
   line-height: 0.88;
 }
 
@@ -199,13 +204,16 @@ button:focus-visible {
   display: inline-block;
 }
 
-/* Everything on the table is sized in % of it, so the pile keeps its shape. */
+/* The whole screen is the table, with the title in the middle. */
+.landing-title,
+.landing .button {
+  z-index: 1;
+}
+
 .table {
   container-type: inline-size;
-  position: relative;
-  justify-self: center;
-  width: min(100%, 27rem, 46svh);
-  aspect-ratio: 1 / 1.28;
+  position: absolute;
+  inset: 0;
 }
 
 .table > * {
@@ -262,52 +270,53 @@ button:focus-visible {
 .corner {
   --tilt: -5deg;
 
-  top: 2%;
-  left: -7%;
-  width: 47%;
+  top: calc(6 * var(--size));
+  left: calc(-4 * var(--size));
+  width: calc(35 * var(--size));
 }
 
 .breakfast {
   --tilt: 5deg;
 
-  top: 0;
-  right: -7%;
-  width: 45%;
+  top: calc(5 * var(--size));
+  right: calc(-4 * var(--size));
+  width: calc(35 * var(--size));
 }
 
 .music {
-  --tilt: -3deg;
+  --tilt: 4deg;
 
-  top: 26%;
-  left: 27%;
-  width: 46%;
+  top: calc(-5 * var(--size));
+  left: calc(50% - 15 * var(--size));
+  width: calc(29 * var(--size));
 }
 
 .latte {
   --tilt: 4deg;
 
-  top: 43%;
-  right: -9%;
-  width: 41%;
+  bottom: calc(4 * var(--size));
+  left: calc(-6 * var(--size));
+  width: calc(33 * var(--size));
 }
 
 .table .bill {
-  /* From the bottom, so a longer bill never covers the button below. */
-  bottom: 0;
-  left: -5%;
-  width: max(56%, 11rem);
-  transform: rotate(3deg);
+  /* Tucked a little behind the cat. */
+  right: calc(2% + 22 * var(--size));
+  bottom: 1rem;
+  width: max(10.5rem, calc(36 * var(--size)));
+  text-align: left;
+  transform: rotate(-3deg);
 }
 
 .table .bill-paper {
-  padding: 0.9rem 0.9rem 1.4rem;
+  padding: 0.7rem 0.9rem 1.2rem;
   font-size: clamp(0.9rem, 3.7cqw, 1.2rem);
 }
 
 .table .sticker {
-  bottom: 0;
-  right: 13%;
-  width: 46%;
+  right: 2%;
+  bottom: 1rem;
+  width: calc(30 * var(--size));
   height: auto;
   transform: rotate(-3deg);
 }
@@ -344,7 +353,11 @@ button:focus-visible {
   gap: 0.5rem;
 }
 
-.place svg {
+.place span {
+  text-wrap: balance;
+}
+
+.pin {
   flex: none;
   fill: var(--cherry);
 }
@@ -391,9 +404,10 @@ button:focus-visible {
   margin-top: 0.3rem;
 }
 
-/* Explore: the deck of cards, lying on a map */
+/* Explore: the cafes, lying on a map */
 #root:has(.explore) {
-  background: url("./drawings/streets.svg") center / cover;
+  /* The page grows with every cafe, so the map repeats downwards. */
+  background: url("./drawings/streets-phone.svg") top / 100% auto repeat-y;
 }
 
 .explore {
@@ -407,10 +421,73 @@ button:focus-visible {
   overflow-x: clip;
 }
 
+/* On a phone: every cafe along a dotted path. */
+.cafe-path {
+  width: min(100%, 27rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cafe-path li {
+  position: relative;
+  /* Room for the path to cross to the other side. */
+  padding: 1.25rem 0 3.25rem;
+}
+
+.cafe-path .cafe-card {
+  width: 80%;
+  height: auto;
+  transform: rotate(-2deg);
+}
+
+.cafe-path li:nth-child(even) .cafe-card {
+  margin-left: auto;
+  transform: rotate(2deg);
+}
+
+.path-piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--roast);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 11;
+}
+
+.path-piece path {
+  /* The piece is stretched to fit the card, but its dots stay round. */
+  vector-effect: non-scaling-stroke;
+}
+
+.cafe-path li:nth-child(even) .path-piece {
+  transform: scaleX(-1);
+}
+
+/* The pin stands where the path stops: 16% from the side. */
+.path-end {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 27rem);
+  padding-inline: calc(16% - 22px);
+  font-family: Caveat, cursive;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.path-end[data-side="right"] {
+  flex-direction: row-reverse;
+}
+
+/* On a wider screen: one pile of cards. */
 .deck {
   display: grid;
-  /* The card also has to fit the height, so the buttons stay on screen. */
-  width: min(76vw, 24rem, max(13rem, 75svh - 21rem));
+  width: min(82vw, 24rem);
   margin: 0.75rem 0 1.25rem;
   padding: 0;
   list-style: none;
@@ -446,7 +523,7 @@ button:focus-visible {
 }
 
 .cafe-card .cafe-photo {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   border-radius: 1.15rem;
 }
 
@@ -580,9 +657,44 @@ button:focus-visible {
   text-align: center;
 }
 
-/* Only where there is room beside the deck. */
+/* On a phone the drawing sits next to the site name, talking to the left. */
 .explore-doodle {
-  display: none;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 4.5rem;
+  padding-right: calc(min(8rem, 29vw) + 1rem);
+}
+
+.explore-doodle img {
+  position: absolute;
+  right: 0;
+  bottom: -0.6rem;
+  width: min(8rem, 29vw);
+}
+
+.explore-doodle p {
+  position: relative;
+  max-width: 7em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 1.5rem;
+  background: var(--milk);
+  font-family: Caveat, cursive;
+  font-size: clamp(1.25rem, 6vw, 1.7rem);
+  line-height: 1;
+}
+
+.explore-doodle p::after {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: calc(100% - 0.6rem);
+  width: 1.2rem;
+  height: 0.9rem;
+  background: var(--milk);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 /* One cafe: a big photo with a card floating on it */
@@ -697,10 +809,52 @@ button:focus-visible {
   font-weight: 700;
 }
 
+/* A wide but short window: less empty space on Explore. */
+@media (min-width: 48rem) and (max-height: 41rem) {
+  .top-bar:has(+ main > .explore) {
+    padding-block: 0.4rem 0;
+  }
+
+  .explore {
+    gap: 0.4rem;
+    padding-block: 0 0.75rem;
+  }
+
+  .deck {
+    margin-block: 0.4rem 0.9rem;
+  }
+
+  .cafe-name {
+    padding-top: 0.6rem;
+    font-size: 1.8rem;
+  }
+}
+
+/* No room for the drawing here: the cafe matters more. */
+@media (min-width: 48rem) and (max-height: 33rem) {
+  .explore-doodle {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
-  /* The same pile as on a phone, only bigger. */
-  .table {
-    width: min(100%, 38rem, 46svh);
+  #root:has(.explore) {
+    background: url("./drawings/streets.svg") center / cover;
+  }
+
+  .explore {
+    --other-height: 27rem;
+  }
+
+  .explore-doodle p {
+    max-width: none;
+  }
+
+  /* The photo gets the height that everything else on the page leaves, so the
+     buttons stay on screen. */
+  .cafe-card .cafe-photo {
+    aspect-ratio: 3 / 4;
+    max-height: max(7rem, 100svh - var(--other-height));
   }
 
   .cafe-page {
@@ -734,54 +888,47 @@ button:focus-visible {
 }
 
 @media (min-width: 60rem) and (min-height: 38rem) {
+  .explore {
+    --other-height: 24rem;
+  }
+
   .explore-doodle {
     display: block;
     position: absolute;
     bottom: 5%;
     left: 6%;
     width: min(21vw, 19rem);
+    padding: 0;
   }
 
   .explore-doodle img {
     display: block;
+    position: static;
     width: 100%;
   }
 
   .explore-doodle p {
-    position: relative;
     width: max-content;
     margin: 0 0 1.4rem 8%;
     padding: 0.8rem 1.3rem;
-    border-radius: 1.5rem;
-    background: var(--milk);
-    font-family: Caveat, cursive;
     font-size: clamp(1.4rem, 2vw, 1.8rem);
-    line-height: 1;
   }
 
   .explore-doodle p::after {
-    content: "";
-    position: absolute;
     top: calc(100% - 1px);
     left: 1.6rem;
     width: 1.5rem;
     height: 1.1rem;
-    background: var(--milk);
     clip-path: polygon(0 0, 100% 0, 10% 100%);
   }
 }
 
 @media (min-width: 60rem) and (min-aspect-ratio: 5 / 4) {
-  /* The whole screen is the table, with the title in the middle. */
   .landing {
     --size: min(1vw, 1.7svh);
 
-    position: relative;
-    align-content: center;
-    justify-items: center;
-    max-width: none;
-    text-align: center;
-    overflow: clip;
+    gap: 1.75rem;
+    padding-block: 2.5rem 2rem;
   }
 
   .landing h1 {
@@ -793,18 +940,6 @@ button:focus-visible {
     font-size: max(1.8rem, calc(3.4 * var(--size)));
   }
 
-  .landing-title,
-  .landing .button {
-    z-index: 1;
-  }
-
-  .table {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    aspect-ratio: auto;
-  }
-
   .corner {
     top: 6%;
     left: 2%;
@@ -812,16 +947,12 @@ button:focus-visible {
   }
 
   .music {
-    --tilt: 4deg;
-
     top: -4%;
     left: 25%;
     width: calc(18 * var(--size));
   }
 
   .latte {
-    top: auto;
-    right: auto;
     bottom: -5%;
     left: 6%;
     width: calc(19 * var(--size));
@@ -834,13 +965,9 @@ button:focus-visible {
   }
 
   .table .bill {
-    /* Tucked a little behind the cat. */
     right: calc(2% + 13.4 * var(--size));
     bottom: 2%;
-    left: auto;
     width: max(14rem, calc(21 * var(--size)));
-    text-align: left;
-    transform: rotate(-3deg);
   }
 
   .table .bill-paper {

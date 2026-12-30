@@ -1,4 +1,11 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import App from "./App.jsx";
@@ -51,6 +58,15 @@ function drag(name, distance) {
   fireEvent.click(card, { detail: 1 });
 }
 
+/** jsdom has no screen size, so each test says which screen it is on. */
+function setScreen({ phone }) {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: phone,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
+
 function counter() {
   return screen.getByRole("status").textContent;
 }
@@ -58,8 +74,10 @@ function counter() {
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn());
   vi.stubGlobal("scrollTo", vi.fn());
-  // jsdom doesn't have this one.
+  setScreen({ phone: false });
+  // jsdom doesn't have these two.
   Element.prototype.setPointerCapture = vi.fn();
+  Element.prototype.scrollIntoView = vi.fn();
   fetch.mockImplementation(async () => answer(cafes));
 });
 
@@ -214,6 +232,36 @@ test("the browser's Back button also returns to the same card", async () => {
   });
 
   expect(counter()).toBe("2 of 2: Cafe Two");
+});
+
+test("a phone shows every cafe along the path, without deck buttons", async () => {
+  setScreen({ phone: true });
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  const cards = screen.getAllByRole("listitem");
+  expect(
+    cards.map((card) => within(card).getByRole("link").getAttribute("href")),
+  ).toEqual(["/cafes/test-and-cafe", "/cafes/cafe-two"]);
+  expect(cards.some((card) => card.hasAttribute("inert"))).toBe(false);
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+test.each([
+  ["the back link", () => follow("Back to the cafes")],
+  ["the browser's Back button", () => window.history.back()],
+])("on a phone, %s returns to the same card", async (_, goBack) => {
+  setScreen({ phone: true });
+  openPage("/explore");
+  await screen.findByRole("heading", { name: "Explore" });
+
+  follow(/Cafe Two/);
+  expect(window.location.pathname).toBe("/cafes/cafe-two");
+  goBack();
+
+  const scrolled = Element.prototype.scrollIntoView;
+  await waitFor(() => expect(scrolled).toHaveBeenCalledOnce());
+  expect(scrolled.mock.contexts[0].textContent).toMatch(/Cafe Two/);
 });
 
 test("a cafe's own link shows all its details", async () => {
