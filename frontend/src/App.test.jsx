@@ -23,6 +23,15 @@ const cafe = {
   ac: true,
   indoor: true,
   my_note: "Nice corner seat",
+  address: null,
+  map_url: null,
+  menu_url: null,
+  phone: null,
+  instagram_url: null,
+  tiktok_url: null,
+  opening_hours: null,
+  price_reports: null,
+  google_reviews_url: null,
 };
 const cafes = [cafe, { ...cafe, id: 2, name: "Cafe Two" }];
 
@@ -67,6 +76,16 @@ function setScreen({ phone }) {
   }));
 }
 
+/** jsdom can't scroll, so a test says when the printer is on the screen. */
+let scrollToPrinter;
+class FakeIntersectionObserver {
+  constructor(callback) {
+    scrollToPrinter = () => callback([{ isIntersecting: true }]);
+  }
+  observe() {}
+  disconnect() {}
+}
+
 function counter() {
   return screen.getByRole("status").textContent;
 }
@@ -74,10 +93,18 @@ function counter() {
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn());
   vi.stubGlobal("scrollTo", vi.fn());
+  vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
   setScreen({ phone: false });
-  // jsdom doesn't have these two.
+  // jsdom doesn't have these.
   Element.prototype.setPointerCapture = vi.fn();
   Element.prototype.scrollIntoView = vi.fn();
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+    fireEvent(this, new Event("close"));
+  };
   fetch.mockImplementation(async () => answer(cafes));
 });
 
@@ -276,14 +303,146 @@ test("a cafe's own link shows all its details", async () => {
       .getAllByRole("listitem")
       .map((line) => line.textContent);
   expect(linesOf("Good for")).toEqual(["study", "chill"]);
-  expect(linesOf("Around how much?")).toEqual([
-    "1 person LKR 1,500",
-    "2 people LKR 3,000",
-  ]);
+  expect(screen.getByText("Around LKR 1,500 per person")).toBeTruthy();
+  follow("What’s there");
   const fact = (label) => screen.getByText(label).nextSibling.textContent;
   expect(fact("WiFi")).toBe("Yes");
   expect(fact("Plugs")).toBe("No");
   expect(fact("Quiet")).toBe("Unknown");
+});
+
+test("the bar on a cafe page leads to a page for every part", async () => {
+  const link = "https://example.com/";
+  fetch.mockImplementation(async () =>
+    answer([
+      {
+        ...cafe,
+        address: "1 Test Road, Colombo",
+        map_url: `${link}map`,
+        menu_url: `${link}menu`,
+        phone: "011 000 0000",
+        instagram_url: `${link}instagram`,
+        tiktok_url: `${link}tiktok`,
+        google_reviews_url: `${link}reviews`,
+        opening_hours: { Monday: "Closed", Tuesday: "9 AM–7 PM" },
+        price_reports: {
+          people: 40,
+          ranges: [{ from: 1000, to: 2000, share: 30 }],
+        },
+      },
+    ]),
+  );
+  openPage("/cafes/test-and-cafe");
+  await screen.findByRole("heading", { level: 1 });
+  const bar = screen.getByRole("navigation", { name: "Test & Cafe" });
+  const linkTo = (name) =>
+    screen.getByRole("link", { name }).getAttribute("href");
+  function openPart(name, address) {
+    fireEvent.click(within(bar).getByRole("link", { name }));
+    expect(window.location.pathname).toBe(`/cafes/test-and-cafe/${address}`);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(name);
+    expect(within(bar).getByRole("link", { current: "page" }).textContent).toBe(
+      name,
+    );
+  }
+
+  openPart("Menu & prices", "prices");
+  expect(screen.getByText(/LKR 1,000–2,000/)).toBeTruthy();
+  expect(screen.getByText("Reported by 40 people on Google")).toBeTruthy();
+  expect(linkTo(/full menu/)).toBe(`${link}menu`);
+
+  openPart("Map", "map");
+  expect(screen.getByText("1 Test Road, Colombo")).toBeTruthy();
+  expect(linkTo(/Google Maps/)).toBe(`${link}map`);
+
+  openPart("Opening hours", "hours");
+  expect(screen.getByText("Monday").nextSibling.textContent).toBe("Closed");
+  expect(document.title).toBe("Opening hours | Test & Cafe | The Corner Seat");
+
+  openPart("Contact", "contact");
+  expect(linkTo(/^Call/)).toBe("tel:0110000000");
+  expect(linkTo(/Instagram/)).toBe(`${link}instagram`);
+  expect(linkTo(/TikTok/)).toBe(`${link}tiktok`);
+
+  openPart("Reviews", "reviews");
+  expect(linkTo(/reviews on Google/)).toBe(`${link}reviews`);
+
+  follow("About");
+  expect(window.location.pathname).toBe("/cafes/test-and-cafe");
+});
+
+test("the receipt prints when the printer is on the screen", async () => {
+  openPage("/cafes/test-and-cafe/prices");
+  await screen.findByRole("heading", { level: 1 });
+  const printer = document.querySelector(".printer");
+  expect(printer.dataset.printing).toBe("false");
+
+  act(() => scrollToPrinter());
+
+  expect(printer.dataset.printing).toBe("true");
+});
+
+test("the map opens Google Maps and credits OpenStreetMap", async () => {
+  // Maps are files named after a cafe, so this test needs a real name.
+  fetch.mockImplementation(async () =>
+    answer([{ ...cafe, name: "Neko & Kopi", lat: 6.9, lng: 79.8 }]),
+  );
+  openPage("/cafes/neko-and-kopi/map");
+
+  const map = await screen.findByRole("link", {
+    name: /Tap to open Google Maps/,
+  });
+  expect(map.getAttribute("href")).toMatch(
+    /google\.com\/maps.*query=6\.9,79\.8/,
+  );
+  expect(
+    screen.getByRole("link", { name: /OpenStreetMap contributors/ }),
+  ).toBeTruthy();
+});
+
+test("a cafe without details has no links to empty pages", async () => {
+  fetch.mockImplementation(async () => answer([{ ...cafe, price_lkr: null }]));
+  const page = openPage("/cafes/test-and-cafe");
+  const bar = await screen.findByRole("navigation");
+  const links = within(bar).getAllByRole("link");
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Back to the cafes",
+    "About",
+    "What’s there",
+    "Reviews",
+  ]);
+  page.unmount();
+
+  openPage("/cafes/test-and-cafe/map");
+  expect(await screen.findByText("This page doesn’t exist")).toBeTruthy();
+});
+
+test("a tapped photo gets big, and the row moves on after a tap outside", async () => {
+  fetch.mockImplementation(async () =>
+    answer([{ ...cafe, name: "Neko & Kopi" }]),
+  );
+  openPage("/cafes/neko-and-kopi/photos");
+  await screen.findByRole("heading", { name: "Photos" });
+  const row = document.querySelector(".gallery");
+  vi.useFakeTimers();
+
+  try {
+    // Opened with fake timers on, so the row's own clock is a fake one.
+    press(/striped cat/);
+    const big = screen.getByRole("dialog", { name: "Photo" });
+    expect(within(big).getByRole("img").alt).toMatch(/striped cat/);
+    const stoppedAt = row.scrollLeft;
+    act(() => vi.advanceTimersByTime(5_000));
+    expect(row.scrollLeft).toBe(stoppedAt);
+
+    // A tap outside the photo lands on the dialog itself.
+    fireEvent.click(big);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    act(() => vi.advanceTimersByTime(2_000));
+    expect(row.scrollLeft).toBeGreaterThan(stoppedAt + 30);
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 test("says when a price is unknown", async () => {

@@ -9,8 +9,41 @@ OUTPUT_SQL = BACKEND / ".wrangler" / "cafes.sql"
 
 MOODS = {"study", "chill", "date", "friends"}
 YES_NO_FIELDS = ["wifi", "plugs", "quiet", "ac", "indoor"]
-TEXT_AND_NUMBER_FIELDS = ["id", "name", "area", "lat", "lng", "price_lkr", "my_note"]
-COLUMNS = [*TEXT_AND_NUMBER_FIELDS, "moods", *YES_NO_FIELDS]
+LINK_FIELDS = [
+    "map_url",
+    "menu_url",
+    "instagram_url",
+    "tiktok_url",
+    "google_reviews_url",
+]
+DAYS = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+]
+TEXT_AND_NUMBER_FIELDS = [
+    "id",
+    "name",
+    "area",
+    "lat",
+    "lng",
+    "price_lkr",
+    "my_note",
+    "address",
+    "phone",
+]
+COLUMNS = [
+    *TEXT_AND_NUMBER_FIELDS,
+    "moods",
+    *YES_NO_FIELDS,
+    *LINK_FIELDS,
+    "opening_hours",
+    "price_reports",
+]
 
 
 def check_cafe(cafe: dict) -> None:
@@ -30,6 +63,25 @@ def check_cafe(cafe: dict) -> None:
     for field in YES_NO_FIELDS:
         if type(cafe[field]) not in (bool, type(None)):
             raise ValueError(f"{label}: {field} must be true, false or null")
+    for field in LINK_FIELDS:
+        # Visitors click these, so only normal, safe web links are allowed.
+        if cafe[field] is not None and not str(cafe[field]).startswith("https://"):
+            raise ValueError(f"{label}: {field} must start with https:// or be null")
+    hours = cafe["opening_hours"]
+    if hours is not None and (not isinstance(hours, dict) or list(hours) != DAYS):
+        raise ValueError(f"{label}: opening_hours needs every day, Monday first")
+    if cafe["price_reports"] is not None:
+        check_price_reports(label, cafe["price_reports"])
+
+
+def check_price_reports(label: str, reports: dict) -> None:
+    ranges = reports["ranges"]
+    if any(set(item) != {"from", "to", "share"} for item in ranges):
+        raise ValueError(f"{label}: a price range needs from, to and share")
+    if any(item["from"] >= item["to"] for item in ranges):
+        raise ValueError(f"{label}: a price range must go from low to high")
+    if sum(item["share"] for item in ranges) > 100:
+        raise ValueError(f"{label}: the shares are more than 100% together")
 
 
 def to_sql(value: object) -> str:
@@ -38,8 +90,8 @@ def to_sql(value: object) -> str:
         return "NULL"
     if isinstance(value, bool):
         return str(int(value))
-    if isinstance(value, list):
-        value = json.dumps(value)
+    if isinstance(value, (list, dict)):
+        value = json.dumps(value, ensure_ascii=False)
     if isinstance(value, str):
         # A single ' would end the SQL text early, so it is written twice.
         return "'" + value.replace("'", "''") + "'"

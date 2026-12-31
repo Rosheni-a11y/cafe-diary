@@ -12,7 +12,31 @@
     "quiet": false,
     "ac": true,
     "indoor": true,
-    "my_note": "A cosy place to meet friends or go on a date, and see the cats. They walk around freely, and you can pet them if you ask the owners. It isn't silent, and it smells a little of cats, but I felt comfortable. Really good food and service, and there's a library upstairs. It brought out my inner child."
+    "my_note": "A cosy place to meet friends or go on a date, and see the cats. They walk around freely, and you can pet them if you ask the owners. It isn't silent, and it smells a little of cats, but I felt comfortable. Really good food and service, and there's a library upstairs. It brought out my inner child.",
+    "address": "319/4, 05 Nawala Rd, Colombo 00500, Sri Lanka",
+    "phone": "072 478 3406",
+    "map_url": "https://maps.app.goo.gl/1YKyYJkTvpp1PrAt6",
+    "menu_url": "https://docs.google.com/document/d/1lkSM9Ush9VF-twwNgYHgr0oLxdelPqj8rPHFEP9iwRc/preview",
+    "instagram_url": "https://www.instagram.com/nekocafelk/",
+    "tiktok_url": "https://www.tiktok.com/@nekoandkopi",
+    "google_reviews_url": "https://www.google.com/search?q=neko+and+kopi",
+    "opening_hours": {
+      "Monday": "Closed",
+      "Tuesday": "9 AM–7 PM",
+      "Wednesday": "9 AM–7 PM",
+      "Thursday": "9 AM–7 PM",
+      "Friday": "Closed",
+      "Saturday": "9 AM–9 PM",
+      "Sunday": "9 AM–9 PM"
+    },
+    "price_reports": {
+      "people": 128,
+      "ranges": [
+        { "from": 1000, "to": 2000, "share": 27 },
+        { "from": 2000, "to": 3000, "share": 38 },
+        { "from": 3000, "to": 4000, "share": 20 }
+      ]
+    }
   },
   {
     "id": 2,
@@ -27,6 +51,15 @@
     "quiet": true,
     "ac": false,
     "indoor": true,
-    "my_note": "Fancy, really good food. It can be expensive, but the portions are big, and one plate is too much for me. You can chill and stay as long as you like, and I've seen people working there too. Good service. It's mostly open-air with fans, so it can get hot on very humid days, but there's a small AC area downstairs."
+    "my_note": "Fancy, really good food. It can be expensive, but the portions are big, and one plate is too much for me. You can chill and stay as long as you like, and I've seen people working there too. Good service. It's mostly open-air with fans, so it can get hot on very humid days, but there's a small AC area downstairs.",
+    "address": null,
+    "phone": null,
+    "map_url": null,
+    "menu_url": null,
+    "instagram_url": null,
+    "tiktok_url": null,
+    "google_reviews_url": null,
+    "opening_hours": null,
+    "price_reports": null
   }
 ]
