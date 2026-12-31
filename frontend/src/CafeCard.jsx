@@ -1,5 +1,6 @@
 import CafePhoto from "./CafePhoto.jsx";
 import { findPhoto } from "./photos.js";
+import PawPrints from "./PawPrints.jsx";
 import Place from "./Place.jsx";
 import { priceText } from "./priceText.js";
 import { Link } from "./router.jsx";
@@ -11,6 +12,7 @@ export default function CafeCard({ cafe }) {
       <CafePhoto photo={findPhoto(cafe.slug)} />
       <p className="cafe-name">{cafe.name}</p>
       <Place area={cafe.area} />
+      <PawPrints slug={cafe.slug} />
       <p className="price-tag">
         {priceText(cafe.price_lkr)}
         {cafe.price_lkr !== null && (

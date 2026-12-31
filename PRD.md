@@ -13,7 +13,9 @@ Version 1: me and visitors. Visitors can look and add reviews. They cannot chang
     - "Next cafe" or a swipe sends the top card to the back. "Previous" brings it back.
     - A counter shows my place, like "1 of 2".
     - On phones there is no deck. All cafe cards lie along a dotted path, and I scroll from one to the next.
-2. Cafe details: tapping the top card opens that cafe's own page, with name, area, price, my note and all other details.
+2. Cafe details: tapping the top card opens that cafe's own page, with name, address (or area), price, my note and all other details.
+    - A bar at the top leads to a separate page for each part: Photos, Menu & prices, Map, What's there, Opening hours, Contact. Each has its own link (like /cafes/neko-and-kopi/map). A part is left out when I don't know its details.
+    - The photos move by themselves (with a stop button), and tapping one shows it big.
     - Each cafe has its own link (like /cafes/neko-and-kopi) that still works after a refresh.
     - The back button returns to the same card.
 3. Mood filter: study, chill, date, friends.
@@ -49,7 +51,7 @@ Favourites, login, saving stamps in the database, AI search ("quiet cafe to fini
 - POST /api/cafes/{id}/reviews  (saved as not approved)
 
 ## Table: cafes
-id, name, area, lat, lng, price_lkr, moods, wifi, plugs, quiet, ac, indoor, my_note
+id, name, area, lat, lng, price_lkr, moods, wifi, plugs, quiet, ac, indoor, my_note, address, map_url, menu_url, phone, instagram_url, tiktok_url, opening_hours, price_reports
 (wifi, plugs, quiet, ac, indoor: 1 = yes, 0 = no, empty = unknown)
 
 ## Table: reviews

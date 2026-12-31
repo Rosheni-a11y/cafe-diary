@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { getCafeParts } from "./cafeParts.jsx";
 import CafePage from "./CafePage.jsx";
 import ExplorePage from "./ExplorePage.jsx";
 import HandUnderline from "./HandUnderline.jsx";
@@ -22,7 +23,9 @@ function Message({ children, linkTo, linkText }) {
 }
 
 function choosePage(address, cafes) {
-  const cafeSlug = address.pathname.match(/^\/cafes\/([^/]+)\/?$/)?.[1];
+  // For example /cafes/neko-and-kopi or /cafes/neko-and-kopi/map
+  const [, cafeSlug, partSlug] =
+    address.pathname.match(/^\/cafes\/([^/]+)(?:\/([^/]+))?\/?$/) ?? [];
   const isExplore = /^\/explore\/?$/.test(address.pathname);
 
   if (isExplore && cafes.length === 0) {
@@ -44,11 +47,13 @@ function choosePage(address, cafes) {
   }
 
   const cafe = cafes.find(({ slug }) => slug === cafeSlug);
-  if (cafe) {
+  const parts = cafe ? getCafeParts(cafe) : [];
+  const part = parts.find(({ slug }) => slug === partSlug);
+  if (cafe && (part || !partSlug)) {
     return {
-      title: cafe.name,
-      page: <CafePage cafe={cafe} />,
-      // The photo starts at the very top, and the page has its own back link.
+      title: part ? `${part.title} | ${cafe.name}` : cafe.name,
+      page: <CafePage cafe={cafe} parts={parts} part={part} />,
+      // These pages have their own bar, with a back link.
       hidesTopBar: true,
     };
   }
@@ -56,7 +61,9 @@ function choosePage(address, cafes) {
     title: "Not found",
     page: (
       <Message linkTo="/explore" linkText="See the cafes">
-        {cafeSlug ? "This cafe isn’t in the diary" : "This page doesn’t exist"}
+        {cafeSlug && !cafe
+          ? "This cafe isn’t in the diary"
+          : "This page doesn’t exist"}
       </Message>
     ),
   };

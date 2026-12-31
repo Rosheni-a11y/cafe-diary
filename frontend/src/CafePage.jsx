@@ -1,41 +1,46 @@
-import Bill from "./Bill.jsx";
+import CafeNav from "./CafeNav.jsx";
 import CafePhoto from "./CafePhoto.jsx";
 import { findPhoto } from "./photos.js";
+import PawPrints from "./PawPrints.jsx";
 import Place from "./Place.jsx";
-import { rupees } from "./priceText.js";
-import { Link } from "./router.jsx";
+import { priceText } from "./priceText.js";
 
-const FACTS = [
-  ["wifi", "WiFi"],
-  ["plugs", "Plugs"],
-  ["quiet", "Quiet"],
-  ["ac", "AC"],
-  ["indoor", "Indoor seats"],
-];
-
-function yesNoText(value) {
-  if (value === null) return "Unknown";
-  return value ? "Yes" : "No";
-}
-
-function billLines(price) {
-  if (price === null) return [{ item: "Price unknown" }];
-  return [
-    { item: "1 person", price: rupees(price) },
-    { item: "2 people", price: rupees(price * 2) },
-  ];
-}
-
-export default function CafePage({ cafe }) {
+/** One page of a cafe. Without a part, it is the first page. */
+export default function CafePage({ cafe, parts, part }) {
   return (
     <article className="cafe-page">
-      <Link to={`/explore?cafe=${cafe.slug}`} className="button back">
-        Back to the cafes
-      </Link>
+      <CafeNav cafe={cafe} parts={parts} currentSlug={part?.slug ?? null} />
+      {part ? <CafePart cafe={cafe} part={part} /> : <AboutCafe cafe={cafe} />}
+    </article>
+  );
+}
+
+function CafePart({ cafe, part }) {
+  return (
+    <div className="cafe-part" data-part={part.slug}>
+      <header>
+        <h1>{part.title}</h1>
+        <p>at {cafe.name}</p>
+        <PawPrints slug={cafe.slug} />
+      </header>
+      {part.content}
+    </div>
+  );
+}
+
+function AboutCafe({ cafe }) {
+  return (
+    <div className="cafe-top">
       <CafePhoto photo={findPhoto(cafe.slug)} />
       <div className="cafe-sheet">
+        <PawPrints slug={cafe.slug} />
         <h1>{cafe.name}</h1>
-        <Place area={cafe.area} />
+        <Place area={cafe.address ?? cafe.area} />
+        <p className="price-line">
+          {cafe.price_lkr === null
+            ? "Price unknown"
+            : `Around ${priceText(cafe.price_lkr)} per person`}
+        </p>
         {cafe.moods.length > 0 && (
           <ul className="moods" aria-label="Good for">
             {cafe.moods.map((mood) => (
@@ -44,17 +49,7 @@ export default function CafePage({ cafe }) {
           </ul>
         )}
         {cafe.my_note && <p className="my-note">{cafe.my_note}</p>}
-        <h2 className="only-for-screen-readers">What’s there</h2>
-        <dl className="facts">
-          {FACTS.map(([field, label]) => (
-            <div key={field}>
-              <dt>{label}</dt>
-              <dd>{yesNoText(cafe[field])}</dd>
-            </div>
-          ))}
-        </dl>
-        <Bill title="Around how much?" lines={billLines(cafe.price_lkr)} />
       </div>
-    </article>
+    </div>
   );
 }

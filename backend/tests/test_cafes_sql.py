@@ -2,19 +2,16 @@
 
 import json
 import sqlite3
-from pathlib import Path
 
 import pytest
-from build_cafes_sql import CAFES_JSON, build_sql
-
-MIGRATION = Path(__file__).parents[1] / "migrations" / "0001_create_cafes.sql"
+from build_cafes_sql import CAFES_JSON, DAYS, build_sql
+from fakes import create_database
 
 
 @pytest.fixture
 def db():
-    """A new, empty database in memory, so tests never touch live data."""
-    connection = sqlite3.connect(":memory:")
-    connection.executescript(MIGRATION.read_text(encoding="utf-8"))
+    # Plain rows here: these tests compare them with tuples.
+    connection = create_database()
     yield connection
     connection.close()
 
@@ -35,8 +32,20 @@ def make_cafe(**changes) -> dict:
         "ac": True,
         "indoor": True,
         "my_note": "Nice",
+        "address": "1 Test Road",
+        "phone": None,
+        "map_url": "https://example.com/map",
+        "menu_url": None,
+        "instagram_url": None,
+        "tiktok_url": None,
+        "opening_hours": None,
+        "price_reports": None,
     }
     return cafe | changes
+
+
+def make_range(low: int, high: int, share: int) -> dict:
+    return {"from": low, "to": high, "share": share}
 
 
 def test_my_real_cafes_load(db):
@@ -61,6 +70,14 @@ def test_apostrophe_in_a_note_is_kept(db):
     assert db.execute("SELECT my_note FROM cafes").fetchone() == ("It's cosy",)
 
 
+def test_opening_hours_are_saved_in_day_order(db):
+    hours = dict.fromkeys(DAYS, "9 AM–7 PM")
+    db.executescript(build_sql([make_cafe(opening_hours=hours)]))
+
+    saved = db.execute("SELECT opening_hours FROM cafes").fetchone()[0]
+    assert list(json.loads(saved).items()) == list(hours.items())
+
+
 def test_loading_again_updates_and_does_not_duplicate(db):
     db.executescript(build_sql([make_cafe(price_lkr=1000)]))
     db.executescript(build_sql([make_cafe(price_lkr=1500)]))
@@ -77,6 +94,11 @@ def test_loading_again_updates_and_does_not_duplicate(db):
         {"price_lkr": "cheap"},
         {"id": "1"},
         {"wi_fi": True},
+        {"menu_url": "javascript:alert(1)"},
+        {"opening_hours": {"Monday": "Closed"}},
+        {"price_reports": {"people": 5, "ranges": [{"from": 1000}]}},
+        {"price_reports": {"people": 5, "ranges": [make_range(2000, 1000, 50)]}},
+        {"price_reports": {"people": 5, "ranges": [make_range(1000, 2000, 101)]}},
     ],
 )
 def test_mistakes_are_refused(mistake):
