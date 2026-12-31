@@ -38,6 +38,7 @@ def make_cafe(**changes) -> dict:
         "menu_url": None,
         "instagram_url": None,
         "tiktok_url": None,
+        "google_reviews_url": None,
         "opening_hours": None,
         "price_reports": None,
     }

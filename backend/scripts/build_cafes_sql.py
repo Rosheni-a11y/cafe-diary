@@ -14,6 +14,7 @@ LINK_FIELDS = [
     "menu_url",
     "instagram_url",
     "tiktok_url",
+    "google_reviews_url",
 ]
 DAYS = [
     "Monday",

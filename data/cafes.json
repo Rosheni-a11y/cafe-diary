@@ -19,6 +19,7 @@
     "menu_url": "https://docs.google.com/document/d/1lkSM9Ush9VF-twwNgYHgr0oLxdelPqj8rPHFEP9iwRc/preview",
     "instagram_url": "https://www.instagram.com/nekocafelk/",
     "tiktok_url": "https://www.tiktok.com/@nekoandkopi",
+    "google_reviews_url": "https://www.google.com/search?q=neko+and+kopi",
     "opening_hours": {
       "Monday": "Closed",
       "Tuesday": "9 AM–7 PM",
@@ -57,6 +58,7 @@
     "menu_url": null,
     "instagram_url": null,
     "tiktok_url": null,
+    "google_reviews_url": null,
     "opening_hours": null,
     "price_reports": null
   }

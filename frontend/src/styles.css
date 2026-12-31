@@ -1117,6 +1117,141 @@ html:has(.popup[open]) {
   font-style: normal;
 }
 
+.reviews {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews li,
+.review-form,
+.review-sent {
+  padding: 1.2rem 1.3rem;
+  border-radius: 1.2rem;
+  background: var(--milk);
+}
+
+.review-comment {
+  margin: 0.4rem 0;
+  /* Keeps the writer's own line breaks. A very long word can't stick out. */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.review-writer {
+  font-family: Caveat, cursive;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.star {
+  display: block;
+  width: 1.5rem;
+  fill: var(--milk);
+  stroke: var(--roast);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.star-rating {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.star-rating [data-full="true"] .star,
+.star-input label:has(input:checked) .star,
+.star-input label:has(~ label input:checked) .star {
+  fill: var(--cherry);
+}
+
+.review-form {
+  display: grid;
+  /* The bot check must never make the form wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.review-form label,
+.review-form legend {
+  font-weight: 700;
+}
+
+.review-form input:not([type="radio"]),
+.review-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--roast);
+  border-radius: 0.8rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.review-form textarea {
+  resize: vertical;
+}
+
+.review-form :is(input, textarea):focus-visible {
+  outline: 3px solid var(--roast);
+  outline-offset: 2px;
+}
+
+.star-input {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.star-input label {
+  position: relative;
+  padding: 0.3rem 0.35rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+/* On top of the star and invisible, so a tap on the star hits it. */
+.star-input input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.star-input label:has(input:focus-visible) {
+  outline: 3px solid var(--roast);
+}
+
+.star-input .star {
+  width: 2.2rem;
+}
+
+.form-help {
+  margin-top: -0.6rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.review-form [role="alert"] {
+  color: var(--cherry);
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* The row of photos uses the whole width of the screen. */
 .cafe-part[data-part="photos"] {
   width: min(100%, 80rem);

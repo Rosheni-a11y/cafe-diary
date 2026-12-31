@@ -4,6 +4,7 @@ import { findMap } from "./maps.js";
 import OutsideLink from "./OutsideLink.jsx";
 import { findAllPhotos } from "./photos.js";
 import PrintedReceipt from "./PrintedReceipt.jsx";
+import Reviews from "./Reviews.jsx";
 
 const FACTS = [
   ["wifi", "WiFi"],
@@ -83,6 +84,7 @@ export function getCafeParts(cafe) {
       title: "Contact",
       content: <Contact cafe={cafe} />,
     },
+    { slug: "reviews", title: "Reviews", content: <Reviews cafe={cafe} /> },
   ];
   return parts.filter(Boolean);
 }

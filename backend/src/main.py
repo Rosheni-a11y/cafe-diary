@@ -1,9 +1,12 @@
 """Cloudflare entry point: passes every web request to the FastAPI app."""
 
 import asgi
-from workers import WorkerEntrypoint
+from workers import WorkerEntrypoint, fetch
 
 from app import app
+
+# Only exists on Cloudflare. Handing it over here lets tests use a pretend one.
+app.state.fetch = fetch
 
 
 class Default(WorkerEntrypoint):

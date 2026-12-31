@@ -6,7 +6,7 @@ COLUMNS = (
     "id, name, area, lat, lng, price_lkr, moods, "
     "wifi, plugs, quiet, ac, indoor, my_note, "
     "address, map_url, menu_url, phone, instagram_url, tiktok_url, "
-    "opening_hours, price_reports"
+    "opening_hours, price_reports, google_reviews_url"
 )
 JSON_FIELDS = ["moods", "opening_hours", "price_reports"]
 YES_NO_FIELDS = ["wifi", "plugs", "quiet", "ac", "indoor"]

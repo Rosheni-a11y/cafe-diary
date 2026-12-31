@@ -31,6 +31,7 @@ const cafe = {
   tiktok_url: null,
   opening_hours: null,
   price_reports: null,
+  google_reviews_url: null,
 };
 const cafes = [cafe, { ...cafe, id: 2, name: "Cafe Two" }];
 
@@ -322,6 +323,7 @@ test("the bar on a cafe page leads to a page for every part", async () => {
         phone: "011 000 0000",
         instagram_url: `${link}instagram`,
         tiktok_url: `${link}tiktok`,
+        google_reviews_url: `${link}reviews`,
         opening_hours: { Monday: "Closed", Tuesday: "9 AM–7 PM" },
         price_reports: {
           people: 40,
@@ -361,6 +363,9 @@ test("the bar on a cafe page leads to a page for every part", async () => {
   expect(linkTo(/^Call/)).toBe("tel:0110000000");
   expect(linkTo(/Instagram/)).toBe(`${link}instagram`);
   expect(linkTo(/TikTok/)).toBe(`${link}tiktok`);
+
+  openPart("Reviews", "reviews");
+  expect(linkTo(/reviews on Google/)).toBe(`${link}reviews`);
 
   follow("About");
   expect(window.location.pathname).toBe("/cafes/test-and-cafe");
@@ -404,6 +409,7 @@ test("a cafe without details has no links to empty pages", async () => {
     "Back to the cafes",
     "About",
     "What’s there",
+    "Reviews",
   ]);
   page.unmount();
 
