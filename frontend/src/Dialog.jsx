@@ -38,7 +38,8 @@ export default function Dialog({
           {title}
         </h2>
         {children}
-        <button type="button" className="popup-close" onClick={close}>
+        {/* A tap outside closes it. A keyboard or screen reader can't do that. */}
+        <button type="button" className="only-with-keyboard" onClick={close}>
           Close
         </button>
       </div>

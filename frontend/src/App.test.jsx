@@ -52,19 +52,18 @@ function follow(name) {
   fireEvent.click(screen.getByRole("link", { name }));
 }
 
-/** Drags the top card sideways, then lets go, like a finger or a mouse. */
-function drag(name, distance) {
-  const card = screen.getByRole("link", { name });
+/** Drags something sideways, then lets go, like a finger or a mouse. */
+function drag(element, distance) {
   const pointer = { pointerId: 1, isPrimary: true, button: 0 };
-  fireEvent.pointerDown(card, { ...pointer, buttons: 1, clientX: 200 });
-  fireEvent.pointerMove(card, {
+  fireEvent.pointerDown(element, { ...pointer, buttons: 1, clientX: 200 });
+  fireEvent.pointerMove(element, {
     ...pointer,
     buttons: 1,
     clientX: 200 + distance,
   });
-  fireEvent.pointerUp(card, { ...pointer, clientX: 200 + distance });
+  fireEvent.pointerUp(element, { ...pointer, clientX: 200 + distance });
   // A mouse also sends a click when it lets go.
-  fireEvent.click(card, { detail: 1 });
+  fireEvent.click(element, { detail: 1 });
 }
 
 /** jsdom has no screen size, so each test says which screen it is on. */
@@ -161,7 +160,7 @@ test.each([
   openPage("/explore");
   await screen.findByRole("heading", { name: "Explore" });
 
-  drag(/Test & Cafe/, distance);
+  drag(screen.getByRole("link", { name: /Test & Cafe/ }), distance);
 
   expect(counter()).toBe("2 of 2: Cafe Two");
   expect(window.location.pathname).toBe("/explore");
@@ -171,7 +170,7 @@ test("a small drag changes nothing and doesn't open the cafe", async () => {
   openPage("/explore");
   await screen.findByRole("heading", { name: "Explore" });
 
-  drag(/Test & Cafe/, 30);
+  drag(screen.getByRole("link", { name: /Test & Cafe/ }), 30);
 
   expect(counter()).toBe("1 of 2: Test & Cafe");
   expect(window.location.pathname).toBe("/explore");
@@ -181,7 +180,7 @@ test("a tap with a little wobble still opens the cafe", async () => {
   openPage("/explore");
   await screen.findByRole("heading", { name: "Explore" });
 
-  drag(/Test & Cafe/, 4);
+  drag(screen.getByRole("link", { name: /Test & Cafe/ }), 4);
 
   expect(window.location.pathname).toBe("/cafes/test-and-cafe");
 });
@@ -190,7 +189,7 @@ test("the keyboard still opens a cafe after a drag", async () => {
   openPage("/explore");
   await screen.findByRole("heading", { name: "Explore" });
 
-  drag(/Test & Cafe/, 30);
+  drag(screen.getByRole("link", { name: /Test & Cafe/ }), 30);
   fireEvent.click(screen.getByRole("link", { name: /Test & Cafe/ }), {
     detail: 0,
   });
@@ -400,6 +399,33 @@ test("the map opens Google Maps and credits OpenStreetMap", async () => {
   ).toBeTruthy();
 });
 
+test("the links are a drawer, which only the first page opens by itself", async () => {
+  openPage("/cafes/test-and-cafe");
+  const handle = await screen.findByRole("button", { name: "Pages" });
+  const isOpen = () => handle.getAttribute("aria-expanded");
+  expect(isOpen()).toBe("true");
+
+  follow("What’s there");
+  expect(isOpen()).toBe("false");
+
+  press("Pages");
+  expect(isOpen()).toBe("true");
+
+  follow("Reviews");
+  expect(isOpen()).toBe("false");
+});
+
+test("the drawer can be pulled out and pushed back", async () => {
+  openPage("/cafes/test-and-cafe/reviews");
+  const handle = await screen.findByRole("button", { name: "Pages" });
+  const isOpen = () => handle.getAttribute("aria-expanded");
+
+  drag(handle, -100);
+  expect(isOpen()).toBe("true");
+  drag(handle, 100);
+  expect(isOpen()).toBe("false");
+});
+
 test("a cafe without details has no links to empty pages", async () => {
   fetch.mockImplementation(async () => answer([{ ...cafe, price_lkr: null }]));
   const page = openPage("/cafes/test-and-cafe");
@@ -415,6 +441,17 @@ test("a cafe without details has no links to empty pages", async () => {
 
   openPage("/cafes/test-and-cafe/map");
   expect(await screen.findByText("This page doesn’t exist")).toBeTruthy();
+});
+
+test("keyboard and screen reader users can stop the moving photos", async () => {
+  fetch.mockImplementation(async () =>
+    answer([{ ...cafe, name: "Neko & Kopi" }]),
+  );
+  openPage("/cafes/neko-and-kopi/photos");
+
+  fireEvent.click(await screen.findByRole("button", { name: "Stop moving" }));
+
+  expect(screen.getByRole("button", { name: "Move by itself" })).toBeTruthy();
 });
 
 test("a tapped photo gets big, and the row moves on after a tap outside", async () => {

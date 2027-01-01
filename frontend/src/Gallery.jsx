@@ -53,9 +53,10 @@ export default function Gallery({ photos }) {
           );
         })}
       </ul>
+      {/* Some people can't read while things move, so a way to stop must stay. */}
       <button
         type="button"
-        className="quiet-button gallery-switch"
+        className="quiet-button only-with-keyboard gallery-switch"
         onClick={() => setIsMoving(!isMoving)}
       >
         {isMoving ? "Stop moving" : "Move by itself"}

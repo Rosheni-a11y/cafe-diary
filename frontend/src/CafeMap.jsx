@@ -1,4 +1,4 @@
-import icedCoffee from "./drawings/iced-coffee.svg";
+import mapCat from "./drawings/map-cat.svg";
 import { findMap } from "./maps.js";
 import OutsideLink from "./OutsideLink.jsx";
 import PawPrints from "./PawPrints.jsx";
@@ -25,7 +25,7 @@ export default function CafeMap({ cafe }) {
             <span>{cafe.name}</span>
           </span>
         </span>
-        <img src={icedCoffee} alt="" className="sticker map-coffee" />
+        <img src={mapCat} alt="" className="sticker map-cat" />
         <span className="map-hint">Tap to open Google Maps</span>
       </OutsideLink>
       {/* OpenStreetMap asks for this credit wherever its data is shown. */}

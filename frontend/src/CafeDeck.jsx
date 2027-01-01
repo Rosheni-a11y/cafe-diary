@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import Arrow from "./Arrow.jsx";
 import CafeCard from "./CafeCard.jsx";
 import { goTo } from "./router.jsx";
 import { useSwipe } from "./useSwipe.js";
@@ -97,14 +98,5 @@ export default function CafeDeck({ cafes, topSlug }) {
         )}
       </div>
     </>
-  );
-}
-
-/** A hand-drawn arrow. It points right; CSS turns the first one around. */
-function Arrow() {
-  return (
-    <svg className="arrow" viewBox="0 0 44 24" aria-hidden="true">
-      <path d="M3 14C14 9 27 9 40 12M30 4c3 4 6 6 10 8-5 2-8 5-10 9" />
-    </svg>
   );
 }

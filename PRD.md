@@ -14,8 +14,8 @@ Version 1: me and visitors. Visitors can look and add reviews. They cannot chang
     - A counter shows my place, like "1 of 2".
     - On phones there is no deck. All cafe cards lie along a dotted path, and I scroll from one to the next.
 2. Cafe details: tapping the top card opens that cafe's own page, with name, address (or area), price, my note and all other details.
-    - A bar at the top leads to a separate page for each part: Photos, Menu & prices, Map, What's there, Opening hours, Contact, Reviews. Each has its own link (like /cafes/neko-and-kopi/map). A part is left out when I don't know its details.
-    - The photos move by themselves (with a stop button), and tapping one shows it big.
+    - Handwritten links lead to a separate page for each part: Photos, Menu & prices, Map, What's there, Opening hours, Contact, Reviews. Each has its own link (like /cafes/neko-and-kopi/map). A part is left out when I don't know its details.
+    - The photos move by themselves (a stop button shows for keyboard users). Tapping one shows it big, and a tap outside puts it back.
     - Each cafe has its own link (like /cafes/neko-and-kopi) that still works after a refresh.
     - The back button returns to the same card.
 3. Mood filter: study, chill, date, friends.
