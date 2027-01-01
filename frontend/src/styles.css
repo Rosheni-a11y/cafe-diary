@@ -39,7 +39,11 @@
   --milk: #f6f3ee;
   --roast: #2e231b;
   --cherry: #b3261e;
+  --honey: #f4b92f;
   --card-shadow: 0 14px 34px rgb(46 35 27 / 22%);
+  --links-height: 3.75rem;
+  --photo-height: max(13rem, 54svh);
+  --card-overlap: 5rem;
   --side-space: clamp(1.25rem, 6vw, 5rem);
 }
 
@@ -139,6 +143,18 @@ button:focus-visible {
   position: absolute;
   width: 1px;
   height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons that only show when the Tab key reaches them */
+.only-with-keyboard:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -701,6 +717,7 @@ button:focus-visible {
 .cafe-page {
   /* The row of photos scrolls. It must not make the page wider. */
   min-width: 0;
+  overflow-x: clip;
   padding-bottom: 0.75rem;
 }
 
@@ -709,34 +726,39 @@ button:focus-visible {
 }
 
 .cafe-top > .cafe-photo {
-  height: 52svh;
+  height: var(--photo-height);
 }
 
-/* Keeps the drawing between the back button and the card below. */
+/* Keeps the drawing between the back button and the labels. */
 .cafe-top > .no-photo {
-  padding: 4.5rem 0 5.5rem;
+  padding: 4rem 0 8.5rem;
 }
 
 .cafe-top > .no-photo img {
   width: min(60%, 24rem, 30svh);
 }
 
-/* The bar at the top of a cafe's pages */
+/* The links to a cafe's pages: a row of handwritten paper labels. Wide
+   screens get a handwritten list in a drawer, see the end of this file. */
 .cafe-nav {
-  display: grid;
+  display: flex;
   position: sticky;
   z-index: 2;
   top: 0;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.6rem 0.75rem;
+  height: var(--links-height);
+  padding-left: 0.75rem;
   background: var(--oat);
-  box-shadow: 0 3px 10px rgb(46 35 27 / 15%);
 }
 
 .cafe-nav .back {
-  justify-self: start;
+  display: grid;
+  flex: none;
+  place-items: center;
   min-height: 44px;
-  padding: 0.35rem 1.2rem;
+  padding: 0 1.2rem;
   background: var(--milk);
   color: var(--roast);
 }
@@ -744,13 +766,21 @@ button:focus-visible {
 .cafe-nav ul {
   display: flex;
   position: relative;
-  gap: 0.3rem;
-  /* Room for the focus ring, which a scrolling row would cut off. */
-  margin: -0.4rem;
-  padding: 0.4rem;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0 0.75rem 0 0;
   overflow-x: auto;
   list-style: none;
   scrollbar-width: none;
+}
+
+/* Small screens show the row of links without a drawer. */
+.links-drawer {
+  display: contents;
+}
+
+.drawer-handle {
+  display: none;
 }
 
 .cafe-nav li {
@@ -760,31 +790,71 @@ button:focus-visible {
 .cafe-nav li a {
   display: grid;
   align-items: center;
-  min-height: 44px;
-  padding: 0 0.9rem;
-  border-radius: 2rem;
-  font-weight: 700;
+  height: 44px;
+  padding: 0 0.65rem;
+  border-radius: 0.4rem;
+  background: var(--milk);
+  font-family: Caveat, cursive;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
 }
 
 .cafe-nav li a:hover {
-  background: var(--milk);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .cafe-nav li a[aria-current] {
   background: var(--roast);
   color: var(--milk);
+  text-decoration: none;
 }
 
+/* Inside the link: the scrolling row would cut off a ring around it. */
 .cafe-nav li a:focus-visible {
-  outline-color: var(--roast);
-  outline-offset: 1px;
+  outline: 3px solid currentcolor;
+  outline-offset: -4px;
+}
+
+.back .arrow {
+  width: 1.7rem;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 47.99rem) {
+  /* On a phone's first page the photo starts at the very top. The labels lie
+     on the photo, just above the card. */
+  .cafe-nav:has(+ .cafe-top) {
+    position: absolute;
+    right: 0;
+    left: 0;
+    background: none;
+  }
+
+  .cafe-nav:has(+ .cafe-top) ul {
+    position: absolute;
+    top: calc(var(--photo-height) - var(--card-overlap) - 44px - 0.5rem);
+    right: 0;
+    left: 0;
+    padding: 0 0.75rem;
+  }
+
+  /* There is room for the arrow only. Screen readers still get the text. */
+  .back span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .cafe-sheet {
   position: relative;
   min-width: 0;
-  margin: -5rem 0.75rem 0;
+  margin: calc(-1 * var(--card-overlap)) 0.75rem 0;
   padding: 1.75rem 1.4rem;
   border-radius: 1.75rem;
   background: var(--milk);
@@ -1028,12 +1098,11 @@ html:has(.popup[open]) {
   white-space: nowrap;
 }
 
-.map-coffee {
+.map-cat {
   position: absolute;
-  bottom: 0.7rem;
+  bottom: 0.5rem;
   left: 0.4rem;
-  width: 24%;
-  transform: rotate(-10deg);
+  width: 33%;
 }
 
 .map-hint {
@@ -1041,7 +1110,7 @@ html:has(.popup[open]) {
   right: 0.9rem;
   bottom: 0.65rem;
   font-family: Caveat, cursive;
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 6.2vw, 1.5rem);
   line-height: 1;
 }
 
@@ -1114,7 +1183,21 @@ html:has(.popup[open]) {
 }
 
 .cafe-part address {
+  display: grid;
+  gap: 0.3rem;
   font-style: normal;
+}
+
+.cafe-part address span {
+  font-family: Caveat, cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.cafe-part address strong {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .reviews {
@@ -1125,9 +1208,7 @@ html:has(.popup[open]) {
   list-style: none;
 }
 
-.reviews li,
-.review-form,
-.review-sent {
+.reviews li {
   padding: 1.2rem 1.3rem;
   border-radius: 1.2rem;
   background: var(--milk);
@@ -1164,7 +1245,7 @@ html:has(.popup[open]) {
 .star-rating [data-full="true"] .star,
 .star-input label:has(input:checked) .star,
 .star-input label:has(~ label input:checked) .star {
-  fill: var(--cherry);
+  fill: var(--honey);
 }
 
 .review-form {
@@ -1188,7 +1269,7 @@ html:has(.popup[open]) {
   padding: 0.6rem 0.8rem;
   border: 2px solid var(--roast);
   border-radius: 0.8rem;
-  background: white;
+  background: var(--milk);
   color: inherit;
   font: inherit;
   font-weight: 400;
@@ -1288,6 +1369,7 @@ button:disabled {
   padding: 0.8rem var(--side-space) 1.5rem;
   overflow-x: auto;
   list-style: none;
+  scrollbar-width: none;
 }
 
 .gallery li {
@@ -1319,6 +1401,13 @@ button:disabled {
   justify-self: center;
 }
 
+/* The photos stand still for these people, so they need the scrollbar. */
+@media (prefers-reduced-motion: reduce) {
+  .gallery {
+    scrollbar-width: thin;
+  }
+}
+
 /* Like a big polaroid. A tap next to it closes it. */
 .big-photo {
   width: fit-content;
@@ -1343,17 +1432,7 @@ button:disabled {
 .big-photo img {
   display: block;
   max-width: 100%;
-  max-height: calc(100dvh - 8.5rem);
-}
-
-.big-photo .popup-close {
-  justify-self: center;
-  background: var(--oat);
-}
-
-.popup-close {
-  background: var(--milk);
-  color: var(--roast);
+  max-height: calc(100dvh - 5rem);
 }
 
 /* A wide but short window: less empty space on Explore. */
@@ -1404,17 +1483,13 @@ button:disabled {
     max-height: max(7rem, 100svh - var(--other-height));
   }
 
-  .cafe-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    height: 4.1rem;
-    padding-block: 0;
+  .back .arrow {
+    display: none;
   }
 
-  .cafe-nav .back {
-    flex: none;
+  /* Small enough to show whole photos without scrolling down. */
+  .gallery button {
+    width: clamp(12rem, 80svh - 19rem, 21rem);
   }
 
   .cafe-page {
@@ -1428,8 +1503,12 @@ button:disabled {
     padding: 0;
   }
 
+  /* The photo stays in view while a long card scrolls. */
   .cafe-top > .cafe-photo {
-    height: calc(100svh - 4.1rem);
+    position: sticky;
+    top: var(--links-height);
+    align-self: start;
+    height: calc(100svh - var(--links-height));
   }
 
   .cafe-top > .no-photo {
@@ -1541,9 +1620,143 @@ button:disabled {
   }
 }
 
+/* Wide enough for a handwritten list of links in a drawer at the side */
+@media (min-width: 75rem) {
+  :root {
+    --list-width: 12.5rem;
+  }
+
+  .cafe-nav {
+    background: none;
+  }
+
+  .cafe-nav:has(+ .cafe-top) {
+    position: absolute;
+  }
+
+  .links-drawer {
+    --pushed-out: 0rem;
+    display: grid;
+    position: fixed;
+    top: 50%;
+    right: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: start;
+    width: var(--list-width);
+    max-height: 100svh;
+    padding: 0.75rem 0 1rem 1.75rem;
+    border-radius: 1.75rem 0 0 1.75rem;
+    background: var(--oat);
+    /* It follows the finger or mouse, but never leaves its rail. */
+    transform: translate(
+      clamp(0rem, var(--pushed-out) + var(--drag-x), var(--list-width)),
+      -50%
+    );
+    transition: transform 350ms ease;
+  }
+
+  .links-drawer[data-open="false"] {
+    --pushed-out: var(--list-width);
+  }
+
+  .links-drawer[data-dragged="true"] {
+    transition: none;
+  }
+
+  /* Lifts it off the page below. The first page keeps its place free. */
+  .cafe-nav:not(:has(+ .cafe-top))
+    .links-drawer:is([data-open="true"], [data-dragged="true"]) {
+    box-shadow: var(--card-shadow);
+  }
+
+  .drawer-handle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 0.3rem;
+    border-radius: 1rem 0 0 1rem;
+    background: none;
+    color: var(--roast);
+    font-family: Caveat, cursive;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1;
+    touch-action: pan-y;
+  }
+
+  .drawer-handle .arrow {
+    width: 1.9rem;
+  }
+
+  /* Open: only the arrow, which points to where the drawer goes. */
+  [data-open="true"] > .drawer-handle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Closed: a tab that sticks out of the drawer, at the edge of the screen. */
+  [data-open="false"] > .drawer-handle {
+    position: absolute;
+    top: 0.75rem;
+    right: 100%;
+    padding: 0 0.9rem;
+    background: var(--roast);
+    color: var(--milk);
+  }
+
+  [data-open="false"] > .drawer-handle .arrow {
+    transform: scaleX(-1);
+  }
+
+  .drawer-handle:focus-visible {
+    outline-color: currentcolor;
+    outline-offset: -5px;
+  }
+
+  .cafe-nav ul {
+    display: grid;
+    justify-items: start;
+    padding: 0;
+    overflow-y: auto;
+    transition: visibility 350ms;
+  }
+
+  /* The Tab key must not reach links that nobody can see. */
+  [data-open="false"][data-dragged="false"] > ul {
+    visibility: hidden;
+  }
+
+  .cafe-nav li a {
+    padding: 0 0.3rem;
+    background: none;
+    font-size: 1.75rem;
+  }
+
+  .cafe-nav li a[aria-current] {
+    background: url("./drawings/red-line.svg") center bottom 0.15rem / 100%
+      0.55rem no-repeat;
+    color: inherit;
+  }
+
+  .cafe-top > .cafe-photo {
+    top: 0;
+    height: 100svh;
+  }
+
+  .cafe-sheet {
+    margin-right: var(--list-width);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .picture,
-  .deck-card {
+  .deck-card,
+  .links-drawer,
+  .cafe-nav ul {
     transition: none;
   }
 

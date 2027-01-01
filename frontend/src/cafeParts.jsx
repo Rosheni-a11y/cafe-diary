@@ -55,8 +55,13 @@ export function getCafeParts(cafe) {
       title: "Map",
       content: (
         <>
+          {cafe.address && (
+            <address>
+              <span>You’ll find it at</span>
+              <strong>{cafe.address}</strong>
+            </address>
+          )}
           <CafeMap cafe={cafe} />
-          {cafe.address && <address>{cafe.address}</address>}
           {!map && cafe.map_url && (
             <OutsideLink href={cafe.map_url} className="button">
               Open in Google Maps
